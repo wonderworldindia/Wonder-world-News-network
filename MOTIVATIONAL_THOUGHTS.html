@@ -268,7 +268,7 @@
     .poster-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
     @media (max-width: 720px) { .poster-wrap { grid-template-columns: 1fr; } }
     #posterCanvas {
-      width: 100%; max-width: 440px; aspect-ratio: 1 / 1; border-radius: 16px;
+      width: 100%; max-width: 440px; height: auto; aspect-ratio: auto; border-radius: 16px;
       border: 1px solid var(--border); box-shadow: var(--shadow);
     }
 
@@ -487,11 +487,25 @@
                   <option value="hi">Hindi Only (हिंदी)</option>
                 </select>
               </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button class="btn-primary" id="renderPosterBtn">🎨 Render Poster</button>
-                <button class="btn-soft" id="downloadPosterBtn">⬇ Download PNG</button>
-                <button class="btn-soft" id="sharePosterBtn">↗ Share</button>
+              <div class="control-group" style="margin-bottom:12px;">
+                <label for="posterFormatSelect">Share Image Size</label>
+                <select id="posterFormatSelect">
+                  <option value="square">Square Post · 1:1</option>
+                  <option value="portrait">Portrait Post · 4:5</option>
+                  <option value="story">WhatsApp / Instagram Story · 9:16</option>
+                </select>
               </div>
+              <div class="control-group" style="margin-bottom:12px;">
+                <label for="posterCaptionInput">Extra Caption (Optional)</label>
+                <input id="posterCaptionInput" type="text" maxlength="90" placeholder="e.g. Share this thought with your friends">
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn-primary" id="renderPosterBtn">✨ Create Smart Share Image</button>
+                <button class="btn-soft" id="downloadPosterBtn">⬇ Download PNG</button>
+                <button class="btn-soft" id="sharePosterBtn">↗ Share Image</button>
+                <button class="btn-soft" id="aiPromptBtn">🤖 Copy AI Image Prompt</button>
+              </div>
+              <p style="color:var(--text-muted);font-size:.82rem;margin-top:10px;">Smart poster is created on your device without an API key. AI prompt helper prepares a ready-to-use prompt for an external image generator.</p>
             </div>
             <canvas id="posterCanvas" width="1200" height="1200"></canvas>
           </div>
@@ -1006,9 +1020,11 @@
       function renderPoster() {
         const canvas = $('posterCanvas');
         if (!canvas) return;
-        const size = 1200;
-        canvas.width = size;
-        canvas.height = size;
+        const width = 1200;
+        const format = $('posterFormatSelect')?.value || 'square';
+        const height = format === 'story' ? 2133 : format === 'portrait' ? 1500 : 1200;
+        canvas.width = width;
+        canvas.height = height;
         const ctx = canvas.getContext('2d');
         const t = currentThought();
         const theme = $('posterThemeSelect').value;
@@ -1021,23 +1037,30 @@
           midnight: ['#0f172a', '#1e1b4b', '#312e81']
         };
         const cols = palettes[theme] || palettes.royal;
-        const grad = ctx.createLinearGradient(0, 0, size, size);
+        const grad = ctx.createLinearGradient(0, 0, width, height);
         grad.addColorStop(0, cols[0]);
         grad.addColorStop(0.55, cols[1]);
         grad.addColorStop(1, cols[2]);
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, size, size);
+        ctx.fillRect(0, 0, width, height);
+
+        // Decorative glow layers for a polished, share-ready visual.
+        const glow = ctx.createRadialGradient(width * 0.82, height * 0.18, 10, width * 0.82, height * 0.18, 520);
+        glow.addColorStop(0, 'rgba(255,255,255,0.22)');
+        glow.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
 
         ctx.fillStyle = 'rgba(255,255,255,0.10)';
         ctx.strokeStyle = 'rgba(255,255,255,0.28)';
         ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.roundRect(64, 64, size - 128, size - 128, 40);
+        ctx.roundRect(64, 64, width - 128, height - 128, 40);
         ctx.fill();
         ctx.stroke();
 
         const padX = 115;
-        const maxW = size - padX * 2;
+        const maxW = width - padX * 2;
         let y = 155;
 
         ctx.fillStyle = '#fde68a';
@@ -1083,7 +1106,16 @@
 
         ctx.fillStyle = 'rgba(255,255,255,0.9)';
         ctx.font = 'bold 26px "Segoe UI", "Noto Sans Devanagari", sans-serif';
-        ctx.fillText('SCIENCE CENTRE LEARNING HUB · Guided by Vishwendra Sir', padX, size - 108);
+        const extraCaption = $('posterCaptionInput')?.value?.trim();
+        if (extraCaption) {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 27px "Segoe UI", "Noto Sans Devanagari", sans-serif';
+          const captionLines = wrapLines(ctx, extraCaption, maxW);
+          captionLines.slice(0, 2).forEach((line, i) => ctx.fillText(line, padX, Math.min(height - 170 + i * 36, height - 130)));
+        }
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.font = 'bold 26px "Segoe UI", "Noto Sans Devanagari", sans-serif';
+        ctx.fillText('SCIENCE CENTRE LEARNING HUB · Guided by Vishwendra Sir', padX, height - 70);
       }
 
       function applyVisualPrefs() {
@@ -1221,6 +1253,18 @@
       $('renderPosterBtn').addEventListener('click', renderPoster);
       $('posterThemeSelect').addEventListener('change', renderPoster);
       $('posterLangSelect').addEventListener('change', renderPoster);
+      $('posterFormatSelect').addEventListener('change', renderPoster);
+      $('posterCaptionInput').addEventListener('input', renderPoster);
+      $('aiPromptBtn').addEventListener('click', async () => {
+        const t = currentThought();
+        const prompt = `Create a premium, highly shareable motivational poster inspired by this thought: "${t.en}" Hindi version: "${t.hi}". Theme: ${t.title}. Use a cinematic inspirational background, elegant typography, beautiful light effects, clear text hierarchy, balanced negative space, bilingual English and Hindi text, and a professional social-media poster composition. Add the attribution "${t.author || 'Thought for Today'}" and footer "SCIENCE CENTRE LEARNING HUB · Guided by Vishwendra Sir". Do not add any extra text or misspellings.`;
+        try {
+          await navigator.clipboard.writeText(prompt);
+          toast('AI image prompt copied. Paste it into your preferred AI image generator.');
+        } catch (e) {
+          window.prompt('Copy this AI image prompt:', prompt);
+        }
+      });
       $('downloadPosterBtn').addEventListener('click', () => {
         renderPoster();
         const a = document.createElement('a');
