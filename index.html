@@ -1,83 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#283cbd">
-<meta name="description" content="Wonder World News Network — News, Motivation and Free Digital Library.">
-<title>Wonder World News Network | Science Centre Learning Hub</title>
+<meta name="description" content="Wonder World Learning Network — News and Motivational Thoughts by Science Centre Learning Hub.">
+<title>Wonder World Learning Network | Science Centre Learning Hub</title>
 <style>
-:root{--bg:#f4f6ff;--card:#fff;--ink:#172033;--muted:#64708a;--line:#dce3ff;--blue:#3156db;--purple:#7136c8}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-header{background:linear-gradient(125deg,#1746b7,#5930bd,#8b32c5);color:#fff;padding:26px 18px 42px}
-.wrap{max-width:1120px;margin:auto}.brand{display:flex;align-items:center;gap:13px}.logo{width:52px;height:52px;border-radius:16px;background:#ffffff25;display:grid;place-items:center;font-size:28px}
-h1{font-size:clamp(1.35rem,4vw,2rem);margin:0;font-weight:850}header p{margin:5px 0 0;opacity:.92}
-.hero{margin:-20px auto 22px;padding:0 16px}.hero-box{max-width:1120px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 15px 35px #273cbd18}
-main{max-width:1120px;margin:auto;padding:0 16px 34px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 28px #273cbd10;display:flex;flex-direction:column;min-height:235px}
-.emoji{font-size:2.3rem}.card h2{margin:10px 0 5px;font-size:1.2rem}.card p{margin:0 0 18px;color:var(--muted);flex:1}
-a.btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;background:linear-gradient(120deg,var(--blue),var(--purple));color:#fff;padding:11px 16px;border-radius:12px;font-weight:750}
-.note{color:var(--muted);font-size:.9rem;margin-top:20px}footer{text-align:center;padding:20px;color:var(--muted);font-size:.88rem}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-<div class="brand"><div class="logo">🌐</div><div><h1>WONDER WORLD NEWS NETWORK</h1><p>Science Centre Learning Hub · Guided by Vishwendra Sir</p></div></div>
-</div></header>
-<section class="hero"><div class="hero-box"><h2>Welcome to Wonder World</h2><p>News, inspiration and learning resources in one place. Choose an app below to get started.</p></div></section>
+:root{--ink:#17213e;--muted:#5e6882;--line:#e1e7ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(140deg,#eef3ff,#f8f5ff 55%,#fff)}
+header{padding:34px 18px 46px;color:white;background:linear-gradient(125deg,#1d4ed8,#5b21b6 68%,#7e22ce)}
+.wrap{max-width:1050px;margin:auto}h1{font-size:clamp(1.7rem,5vw,2.8rem);margin:0 0 8px}header p{margin:0;opacity:.94}
+main{max-width:1050px;margin:-22px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 16px 40px #253b8a12;display:flex;flex-direction:column;min-height:245px}
+.emoji{font-size:2.5rem}.card h2{margin:12px 0 6px}.card p{color:var(--muted);line-height:1.6;flex:1}
+a.btn{display:block;text-decoration:none;background:linear-gradient(120deg,#2563eb,#6d28d9);color:white;padding:12px 18px;border-radius:12px;font-weight:750;text-align:center}
+footer{text-align:center;color:var(--muted);padding:10px 18px 35px;font-size:.9rem}
+</style></head>
+<body><header><div class="wrap"><h1>🌐 WONDER WORLD LEARNING NETWORK</h1><p>Science Centre Learning Hub · Guided by Vishwendra Sir</p></div></header>
 <main>
-<div class="grid">
-<article class="card"><div class="emoji">📰</div><h2>News Network</h2><p>India, world, state, education, government jobs, science, current affairs and saved news.</p><a class="btn" href="./news-network/">Open News App →</a></article>
-<article class="card"><div class="emoji">🌟</div><h2>Motivational Thoughts</h2><p>Bilingual thoughts, explanations, voice studio, favourites, daily calendar and poster maker.</p><a class="btn" href="./motivational-thoughts/">Open Thoughts App →</a></article>
-<article class="card"><div class="emoji">📚</div><h2>Free Digital Library</h2><p>Search free public-domain books from Project Gutenberg directly from this portal.</p><a class="btn" href="#digital-library">Search Free Books ↓</a></article>
-</div>
-<section class="hero-box" id="digital-library" style="margin-top:18px">
-<h2>📚 Free Digital Library</h2>
-<p>Search Project Gutenberg's public-domain catalogue. Book availability and formats are supplied by the catalogue.</p>
-<form id="bookSearchForm" style="display:flex;gap:9px;flex-wrap:wrap;margin:14px 0">
-<input id="bookSearch" type="search" placeholder="Search books, authors or topics..." aria-label="Search free books" style="flex:1 1 230px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:11px;font:inherit">
-<button class="btn" type="submit" style="border:0;cursor:pointer">Search Books</button>
-</form>
-<p id="bookStatus" role="status" aria-live="polite" class="note">Loading popular books…</p>
-<div id="bookGrid" class="grid" style="margin-top:14px"></div>
-</section>
-<p class="note">News feeds and the book catalogue require an internet connection. Saved items and personal preferences are stored in this browser/device. News articles remain the property of their respective publishers.</p>
-</main>
-<footer>© <span id="year"></span> Science Centre Learning Hub · Guided by Vishwendra Sir</footer>
-<script>
-document.getElementById("year").textContent=new Date().getFullYear();
-const bookGrid=document.getElementById("bookGrid");
-const bookStatus=document.getElementById("bookStatus");
-const bookSearch=document.getElementById("bookSearch");
-function safeHttpUrl(value){
-  try{const u=new URL(value);return (u.protocol==="https:"||u.protocol==="http:")?u.href:"";}catch{return "";}
-}
-function addBookCard(book){
-  const card=document.createElement("article");card.className="card";
-  const title=document.createElement("h3");title.textContent=book.title||"Untitled";
-  const authors=document.createElement("p");authors.textContent=(book.authors||[]).map(a=>a.name).join(", ")||"Author not listed";
-  const coverUrl=safeHttpUrl(book.formats?.["image/jpeg"]);
-  if(coverUrl){const img=document.createElement("img");img.src=coverUrl;img.alt="Cover: "+title.textContent;img.loading="lazy";img.style.cssText="width:100%;height:190px;object-fit:contain;margin-bottom:10px";card.append(img);}
-  const formats=book.formats||{};
-  const readUrl=safeHttpUrl(formats["text/html"]||formats["text/html; charset=utf-8"]||formats["application/pdf"]||formats["text/plain; charset=utf-8"]);
-  card.append(title,authors);
-  if(readUrl){const link=document.createElement("a");link.className="btn";link.href=readUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Read / Download";card.append(link);}
-  else{const unavailable=document.createElement("span");unavailable.className="note";unavailable.textContent="No browser-readable format listed.";card.append(unavailable);}
-  bookGrid.append(card);
-}
-async function fetchBooks(query=""){
-  bookStatus.textContent="Loading books…";bookGrid.replaceChildren();
-  try{
-    const url=query?`https://gutendex.com/books/?search=${encodeURIComponent(query)}`:"https://gutendex.com/books/?sort=popular";
-    const response=await fetch(url,{headers:{Accept:"application/json"}});
-    if(!response.ok)throw new Error("Catalogue request failed ("+response.status+")");
-    const data=await response.json();
-    const books=Array.isArray(data.results)?data.results:[];
-    books.slice(0,12).forEach(addBookCard);
-    bookStatus.textContent=books.length?`${Math.min(books.length,12)} books shown${data.count?` · ${data.count} results in catalogue`:""}.`:"No books found. Try another search.";
-  }catch(error){bookStatus.textContent="Library could not load. Check your internet connection and try again.";console.error("Gutendex error:",error);}
-}
-document.getElementById("bookSearchForm").addEventListener("submit",event=>{event.preventDefault();fetchBooks(bookSearch.value.trim());});
-fetchBooks();
-</script>
+<section class="card"><div class="emoji">📰</div><h2>Wonder World News Network</h2><p>India, World, State, Education, Government Jobs, Science, Sports and Current Affairs news reader.</p><a class="btn" href="./NEWS_NETWORK.html">Open News Network</a></section>
+<section class="card"><div class="emoji">🌟</div><h2>Motivational Thoughts Universe</h2><p>Bilingual thoughts, explanations, Voice Studio, poster maker, daily calendar and personal notes.</p><a class="btn" href="./MOTIVATIONAL_THOUGHTS.html">Open Thoughts Universe</a></section>
+</main><footer>© Science Centre Learning Hub · Guided by Vishwendra Sir</footer>
+<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));</script>
 </body></html>
