@@ -1,0 +1,18 @@
+{
+  "name": "Motivational Thoughts Universe",
+  "short_name": "Thoughts",
+  "description": "Bilingual Motivational Thoughts — Science Centre Learning Hub",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5ff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "./icon-192.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
