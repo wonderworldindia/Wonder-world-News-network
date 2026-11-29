@@ -499,6 +499,18 @@
                 <label for="posterCaptionInput">Extra Caption (Optional)</label>
                 <input id="posterCaptionInput" type="text" maxlength="90" placeholder="e.g. Share this thought with your friends">
               </div>
+              <div class="control-group" style="margin-bottom:12px;">
+                <label for="posterBackgroundInput">🖼️ Your Own Background Photo</label>
+                <input id="posterBackgroundInput" type="file" accept="image/*">
+                <button class="btn-soft" id="clearPosterBackgroundBtn" type="button" style="margin-top:8px;">✕ Remove Background Photo</button>
+              </div>
+              <div class="control-group" style="margin-bottom:12px;">
+                <label for="posterOverlayRange">Photo Dark Overlay: <span id="posterOverlayValue">45%</span></label>
+                <input id="posterOverlayRange" type="range" min="0" max="85" value="45">
+              </div>
+              <div class="control-group" style="margin-bottom:12px;">
+                <label><input id="posterBrandToggle" type="checkbox" checked style="width:auto;margin-right:8px;">Show Science Centre Learning Hub branding</label>
+              </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button class="btn-primary" id="renderPosterBtn">✨ Create Smart Share Image</button>
                 <button class="btn-soft" id="downloadPosterBtn">⬇ Download PNG</button>
@@ -1038,6 +1050,9 @@
         return lines;
       }
 
+      let posterBackgroundImage = null;
+      let posterBackgroundObjectUrl = null;
+
       function renderPoster() {
         const canvas = $('posterCanvas');
         if (!canvas) return;
@@ -1064,6 +1079,24 @@
         grad.addColorStop(1, cols[2]);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
+
+        // Optional user photo: cover-crop it to the selected poster ratio.
+        if (posterBackgroundImage) {
+          const imageRatio = posterBackgroundImage.width / posterBackgroundImage.height;
+          const canvasRatio = width / height;
+          let sx = 0, sy = 0, sw = posterBackgroundImage.width, sh = posterBackgroundImage.height;
+          if (imageRatio > canvasRatio) {
+            sw = posterBackgroundImage.height * canvasRatio;
+            sx = (posterBackgroundImage.width - sw) / 2;
+          } else {
+            sh = posterBackgroundImage.width / canvasRatio;
+            sy = (posterBackgroundImage.height - sh) / 2;
+          }
+          ctx.drawImage(posterBackgroundImage, sx, sy, sw, sh, 0, 0, width, height);
+          const overlay = Math.max(0, Math.min(85, Number($('posterOverlayRange')?.value || 45))) / 100;
+          ctx.fillStyle = 'rgba(8, 12, 32, ' + overlay + ')';
+          ctx.fillRect(0, 0, width, height);
+        }
 
         // Decorative glow layers for a polished, share-ready visual.
         const glow = ctx.createRadialGradient(width * 0.82, height * 0.18, 10, width * 0.82, height * 0.18, 520);
@@ -1134,9 +1167,11 @@
           const captionLines = wrapLines(ctx, extraCaption, maxW);
           captionLines.slice(0, 2).forEach((line, i) => ctx.fillText(line, padX, Math.min(height - 170 + i * 36, height - 130)));
         }
-        ctx.fillStyle = 'rgba(255,255,255,0.9)';
-        ctx.font = 'bold 26px "Segoe UI", "Noto Sans Devanagari", sans-serif';
-        ctx.fillText('SCIENCE CENTRE LEARNING HUB · Guided by Vishwendra Sir', padX, height - 70);
+        if ($('posterBrandToggle')?.checked !== false) {
+          ctx.fillStyle = 'rgba(255,255,255,0.9)';
+          ctx.font = 'bold 26px "Segoe UI", "Noto Sans Devanagari", sans-serif';
+          ctx.fillText('SCIENCE CENTRE LEARNING HUB · Guided by Vishwendra Sir', padX, height - 70);
+        }
       }
 
       function applyVisualPrefs() {
@@ -1276,6 +1311,30 @@
       $('posterLangSelect').addEventListener('change', renderPoster);
       $('posterFormatSelect').addEventListener('change', renderPoster);
       $('posterCaptionInput').addEventListener('input', renderPoster);
+      $('posterOverlayRange').addEventListener('input', () => {
+        $('posterOverlayValue').textContent = $('posterOverlayRange').value + '%';
+        renderPoster();
+      });
+      $('posterBrandToggle').addEventListener('change', renderPoster);
+      $('posterBackgroundInput').addEventListener('change', event => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) { toast('Please choose an image file.'); return; }
+        if (posterBackgroundObjectUrl) URL.revokeObjectURL(posterBackgroundObjectUrl);
+        posterBackgroundObjectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { posterBackgroundImage = img; renderPoster(); toast('Your photo background is ready.'); };
+        img.onerror = () => toast('Could not load this image. Try another photo.');
+        img.src = posterBackgroundObjectUrl;
+      });
+      $('clearPosterBackgroundBtn').addEventListener('click', () => {
+        posterBackgroundImage = null;
+        if (posterBackgroundObjectUrl) URL.revokeObjectURL(posterBackgroundObjectUrl);
+        posterBackgroundObjectUrl = null;
+        $('posterBackgroundInput').value = '';
+        renderPoster();
+        toast('Photo background removed.');
+      });
       $('aiPromptBtn').addEventListener('click', async () => {
         const t = currentThought();
         const prompt = `Create a premium, highly shareable motivational poster inspired by this thought: "${t.en}" Hindi version: "${t.hi}". Theme: ${t.title}. Use a cinematic inspirational background, elegant typography, beautiful light effects, clear text hierarchy, balanced negative space, bilingual English and Hindi text, and a professional social-media poster composition. Add the attribution "${t.author || 'Thought for Today'}" and footer "SCIENCE CENTRE LEARNING HUB · Guided by Vishwendra Sir". Do not add any extra text or misspellings.`;
