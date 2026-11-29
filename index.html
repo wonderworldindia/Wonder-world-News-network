@@ -1,25 +1,87 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#283cbd">
-<meta name="description" content="Wonder World Learning Network — News and Motivational Thoughts by Science Centre Learning Hub.">
-<title>Wonder World Learning Network | Science Centre Learning Hub</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2638a8">
+<meta name="description" content="Wonder World Learning Network by Science Centre Learning Hub — News Network and Motivational Thoughts Universe, Guided by Vishwendra Sir.">
+<title>Wonder World Learning Network | Guided by Vishwendra Sir</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./news-network/icon-192.svg" type="image/svg+xml">
 <style>
-:root{--ink:#17213e;--muted:#5e6882;--line:#e1e7ff}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(140deg,#eef3ff,#f8f5ff 55%,#fff)}
-header{padding:34px 18px 46px;color:white;background:linear-gradient(125deg,#1d4ed8,#5b21b6 68%,#7e22ce)}
-.wrap{max-width:1050px;margin:auto}h1{font-size:clamp(1.7rem,5vw,2.8rem);margin:0 0 8px}header p{margin:0;opacity:.94}
-main{max-width:1050px;margin:-22px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 16px 40px #253b8a12;display:flex;flex-direction:column;min-height:245px}
-.emoji{font-size:2.5rem}.card h2{margin:12px 0 6px}.card p{color:var(--muted);line-height:1.6;flex:1}
-a.btn{display:block;text-decoration:none;background:linear-gradient(120deg,#2563eb,#6d28d9);color:white;padding:12px 18px;border-radius:12px;font-weight:750;text-align:center}
-footer{text-align:center;color:var(--muted);padding:10px 18px 35px;font-size:.9rem}
-</style></head>
-<body><header><div class="wrap"><h1>🌐 WONDER WORLD LEARNING NETWORK</h1><p>Science Centre Learning Hub · Guided by Vishwendra Sir</p></div></header>
-<main>
-<section class="card"><div class="emoji">📰</div><h2>Wonder World News Network</h2><p>India, World, State, Education, Government Jobs, Science, Sports and Current Affairs news reader.</p><a class="btn" href="./NEWS_NETWORK.html">Open News Network</a></section>
-<section class="card"><div class="emoji">🌟</div><h2>Motivational Thoughts Universe</h2><p>Bilingual thoughts, explanations, Voice Studio, poster maker, daily calendar and personal notes.</p><a class="btn" href="./MOTIVATIONAL_THOUGHTS.html">Open Thoughts Universe</a></section>
-</main><footer>© Science Centre Learning Hub · Guided by Vishwendra Sir</footer>
-<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));</script>
+:root{color-scheme:light;--bg:#f4f6ff;--surface:#fff;--ink:#17213e;--muted:#65708b;--line:#e2e7fa;--shadow:0 18px 48px #243b8a16;--primary:#3156d9;--purple:#6d35c9}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1020;--surface:#151d35;--ink:#f4f6ff;--muted:#b1bdd8;--line:#293657;--shadow:0 18px 48px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;transition:background .2s,color .2s}
+a{color:inherit}.shell{max-width:1120px;margin:auto;padding:0 18px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.brand{font-weight:850;letter-spacing:.02em}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.tool{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 13px;border-radius:12px;font-weight:700;cursor:pointer}
+.hero{position:relative;overflow:hidden;color:white;padding:38px 0 66px;background:radial-gradient(circle at 85% 20%,#a78bfa66,transparent 28%),linear-gradient(125deg,#153ca8,#5632b7 62%,#812fc0)}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;max-width:780px;margin:15px 0 12px;letter-spacing:-.035em}
+.hero p{font-size:1.05rem;max-width:650px;color:#eef1ff;margin:0}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff55;background:#ffffff18;padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:750}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.primary-link,.secondary-link{display:inline-flex;justify-content:center;align-items:center;padding:12px 17px;border-radius:13px;text-decoration:none;font-weight:800}
+.primary-link{background:white;color:#253caa}.secondary-link{border:1px solid #ffffff80;color:white;background:#ffffff12}
+.statusline{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:.84rem;color:#eef1ff}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:7px 11px;border-radius:999px;font-size:.82rem}
+.dot{width:8px;height:8px;border-radius:50%;background:#10b981}
+.section{padding:30px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+h2{margin:0;font-size:1.55rem;letter-spacing:-.02em}.sub{color:var(--muted);margin:5px 0 0}
+.searchwrap{display:flex;gap:8px;max-width:430px;width:100%}.searchwrap input{width:100%;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;padding:12px 14px;font:inherit;outline:none}.searchwrap input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #3156d922}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.appcard{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--surface);border-radius:23px;padding:23px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:310px}
+.appcard:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-75px;top:-80px;background:var(--glow);opacity:.13}
+.news{--glow:#2563eb}.thoughts{--glow:#9333ea}
+.appicon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.9rem;background:color-mix(in srgb,var(--glow) 13%,transparent)}
+.tag{font-size:.75rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--glow);margin-top:17px}
+.appcard h3{font-size:1.35rem;margin:5px 0}.appcard p{color:var(--muted);margin:0 0 18px;flex:1}
+.features{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}.features span{font-size:.76rem;color:var(--muted);background:var(--bg);padding:5px 9px;border-radius:999px}
+.open{display:block;text-align:center;text-decoration:none;color:white;background:linear-gradient(115deg,#2855d8,#7136c8);padding:12px 15px;border-radius:13px;font-weight:850}
+.empty{display:none;color:var(--muted);padding:20px;text-align:center}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.info{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:17px}.info b{display:block;margin:5px 0}.info span{font-size:.88rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--muted);font-size:.88rem}.footrow{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#notice{position:fixed;left:16px;right:16px;bottom:16px;max-width:620px;margin:auto;background:#17213e;color:white;padding:13px 15px;border-radius:14px;box-shadow:0 12px 35px #0003;display:none;z-index:5}
+#notice button{float:right;border:0;background:white;color:#17213e;border-radius:8px;padding:6px 10px;font-weight:800}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.hero{padding:28px 0 55px}.appcard{min-height:280px}.topbar{align-items:flex-start}.brand{max-width:180px}}
+</style>
+</head>
+<body>
+<div class="shell topbar"><div class="brand">🌐 WONDER WORLD <span style="color:var(--primary)">NETWORK</span></div><div class="actions"><button class="tool" id="themeBtn" type="button" aria-label="Toggle theme">🌙 Theme</button><button class="tool" id="installBtn" type="button" hidden>＋ Install App</button></div></div>
+<header class="hero"><div class="shell"><span class="eyebrow">✨ ONE DIGITAL DESTINATION · INDIA</span><h1>Learn. Stay Informed.<br>Stay Inspired.</h1><p>News, knowledge and daily motivation — together in one modern learning space from Science Centre Learning Hub.</p><div class="hero-actions"><a class="primary-link" href="#apps">Explore Apps ↓</a><button class="secondary-link" id="shareBtn" type="button">↗ Share Network</button></div><div class="statusline"><span>● Guided by Vishwendra Sir</span><span id="networkStatus">Checking connection…</span><span id="appVersion">Premium Edition · V2</span></div></div></header>
+<main class="shell">
+<section class="section" id="apps"><div class="section-head"><div><h2>Explore Your Learning Apps</h2><p class="sub">Choose an app and continue where curiosity takes you.</p></div><div class="searchwrap"><input id="appSearch" type="search" placeholder="Search news, thoughts, voice studio…" aria-label="Search apps"></div></div>
+<div class="grid" id="appGrid">
+<article class="appcard news" data-search="news network india world state education government jobs science current affairs sports headlines">
+<div class="appicon">📰</div><div class="tag">News & Current Affairs</div><h3>Wonder World News Network</h3><p>Explore India, world, state, education, government jobs, science, sports and current affairs in one news reader.</p><div class="features"><span>India & World</span><span>Education</span><span>Govt Jobs</span><span>Science</span></div><a class="open" href="./NEWS_NETWORK.html">Open News Network →</a></article>
+<article class="appcard thoughts" data-search="motivational thoughts universe hindi english bilingual voice studio poster calendar diary inspiration">
+<div class="appicon">🌟</div><div class="tag">Motivation & Creativity</div><h3>Motivational Thoughts Universe</h3><p>Daily inspiration with bilingual thoughts, explanations, Voice Studio, poster generator, calendar and personal notes.</p><div class="features"><span>Hindi + English</span><span>Voice Studio</span><span>Poster Maker</span><span>Daily Diary</span></div><a class="open" href="./MOTIVATIONAL_THOUGHTS.html">Open Thoughts Universe →</a></article>
+</div><p class="empty" id="emptyState">No matching app found. Try another keyword.</p></section>
+<section class="section"><div class="section-head"><div><h2>Built for Everyday Use</h2><p class="sub">A clean, responsive experience across mobile, tablet and desktop.</p></div></div><div class="info-grid">
+<div class="info">📱<b>Installable PWA</b><span>Add the network to your home screen on supported browsers.</span></div>
+<div class="info">⚡<b>Offline-ready shell</b><span>Previously cached pages can remain available when connectivity drops.</span></div>
+<div class="info">🔄<b>Smart updates</b><span>Get a refresh prompt when a newer app version is available.</span></div>
+</div></section>
+</main>
+<footer><div class="shell footrow"><span>© <span id="year"></span> Science Centre Learning Hub · Guided by Vishwendra Sir</span><span>Made for learners, readers and dreamers.</span></div></footer>
+<div id="notice" role="status" aria-live="polite"><span id="noticeText">A new version is ready.</span> <button id="noticeAction" type="button">Refresh</button></div>
+<script>
+const root=document.documentElement,themeBtn=document.getElementById('themeBtn');
+const savedTheme=localStorage.getItem('ww-theme');if(savedTheme)root.dataset.theme=savedTheme;
+function syncTheme(){themeBtn.textContent=root.dataset.theme==='dark'?'☀️ Light':'🌙 Dark';}
+syncTheme();themeBtn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('ww-theme',root.dataset.theme);syncTheme();});
+const search=document.getElementById('appSearch'),cards=[...document.querySelectorAll('.appcard')],empty=document.getElementById('emptyState');
+search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let count=0;cards.forEach(card=>{const show=(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);card.hidden=!show;if(show)count++;});empty.style.display=count?'none':'block';});
+const status=document.getElementById('networkStatus');function net(){status.textContent=navigator.onLine?'● Online':'● Offline mode';}addEventListener('online',net);addEventListener('offline',net);net();
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('shareBtn').addEventListener('click',async()=>{const data={title:document.title,text:'Explore Wonder World Learning Network — Guided by Vishwendra Sir.',url:location.href};try{if(navigator.share)await navigator.share(data);else await navigator.clipboard.writeText(data.url);}catch(e){}});
+let installPrompt=null;const installBtn=document.getElementById('installBtn');addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false;});installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;});addEventListener('appinstalled',()=>{installBtn.hidden=true;});
+const notice=document.getElementById('notice'),noticeText=document.getElementById('noticeText'),noticeAction=document.getElementById('noticeAction');let waitingWorker=null;
+function showNotice(message,action){noticeText.textContent=message;noticeAction.textContent=action||'Refresh';notice.style.display='block';}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+ addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./service-worker.js',{scope:'./'});if(reg.waiting){waitingWorker=reg.waiting;showNotice('A new version is ready.','Update');}reg.addEventListener('updatefound',()=>{const worker=reg.installing;if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller){waitingWorker=worker;showNotice('A new version is ready.','Update');}});});navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());}catch(e){console.warn('PWA registration failed',e);}});
+}
+noticeAction.addEventListener('click',()=>{if(waitingWorker)waitingWorker.postMessage({type:'SKIP_WAITING'});else location.reload();});
+</script>
 </body></html>
