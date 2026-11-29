@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-bg="royal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="description" content="Motivational Thoughts Universe — Science Centre Learning Hub · Guided by Vishwendra Sir. 55+ Bilingual Thoughts, Shared Voice Studio, HD Poster Generator, Daily Calendar & Personal Notes." />
+  <title>Motivational Thoughts Universe — Science Centre Learning Hub | Guided by Vishwendra Sir</title>
+  <link rel="manifest" href="./motivational-thoughts/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./motivational-thoughts/icon-192.svg" />
+  <style>
+    :root {
+      --bg: #f3f5ff;
+      --surface: #ffffff;
+      --surface-2: #eef1ff;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #d9e0ff;
+      --primary: #3b5bfd;
+      --secondary: #7c3aed;
+      --gradient: linear-gradient(135deg, #2563eb 0%, #6d28d9 58%, #9333ea 100%);
+      --card-grad: linear-gradient(145deg, #1e3a8a 0%, #5b21b6 65%, #7e22ce 100%);
+      --shadow: 0 12px 32px rgba(59, 91, 253, 0.12);
+      --radius: 20px;
+    }
+    [data-bg="sunrise"] {
+      --primary: #ea580c; --secondary: #db2777;
+      --gradient: linear-gradient(135deg, #f97316 0%, #e11d48 100%);
+      --card-grad: linear-gradient(145deg, #9a3412 0%, #be185d 100%);
+    }
+    [data-bg="emerald"] {
+      --primary: #059669; --secondary: #0284c7;
+      --gradient: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      --card-grad: linear-gradient(145deg, #065f46 0%, #0369a1 100%);
+    }
+    [data-bg="indigo"] {
+      --primary: #4338ca; --secondary: #1d4ed8;
+      --gradient: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #2563eb 100%);
+      --card-grad: linear-gradient(145deg, #1e1b4b 0%, #3730a3 100%);
+    }
+    [data-theme="dark"] {
+      --bg: #0b0f1e;
+      --surface: #131a33;
+      --surface-2: #1c2547;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #283463;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 76px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    @media (min-width: 981px) { body { padding-bottom: 24px; } }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--gradient); color: #fff;
+      box-shadow: 0 6px 24px rgba(59, 91, 253, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1380px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: rgba(255,255,255,0.18); display: grid; place-items: center; font-size: 1.5rem;
+    }
+    .brand h1 { font-size: 1.12rem; font-weight: 800; }
+    .brand small { display: block; font-size: 0.74rem; opacity: 0.92; }
+
+    .controls-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.14); color: #fff;
+      padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.25); }
+    .pill-btn.active { background: #fff; color: var(--primary); }
+
+    .hero { max-width: 1380px; margin: 16px auto 0; padding: 0 16px; }
+    .hero-card {
+      background: var(--gradient); color: #fff; border-radius: 24px;
+      padding: 22px 24px; box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .hero-card h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
+    .hero-card p { opacity: 0.94; font-size: 0.94rem; max-width: 680px; }
+    .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-stat {
+      background: rgba(255,255,255,0.16); backdrop-filter: blur(8px);
+      padding: 10px 16px; border-radius: 16px; text-align: center; min-width: 105px;
+    }
+    .hero-stat strong { display: block; font-size: 1.25rem; }
+    .hero-stat span { font-size: 0.75rem; opacity: 0.92; }
+
+    .shell {
+      max-width: 1380px; margin: 18px auto; padding: 0 16px 24px;
+      display: grid; grid-template-columns: 265px 1fr; gap: 20px;
+    }
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed; left: -300px; top: 0; bottom: 0; width: 275px;
+        z-index: 1200; overflow-y: auto; transition: left 0.28s ease; border-radius: 0 !important;
+      }
+      .sidebar.open { left: 0; }
+      .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1150; }
+      .backdrop.open { display: block; }
+    }
+
+    .sidebar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow);
+      height: fit-content; position: sticky; top: 82px;
+    }
+    .side-title {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--text-muted); font-weight: 800; margin: 10px 8px 6px;
+    }
+    .side-btn {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      text-align: left; padding: 9px 12px; border-radius: 12px;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.2s ease;
+    }
+    .side-btn:hover { background: var(--surface-2); }
+    .side-btn.active { background: var(--gradient); color: #fff; }
+
+    .bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 950;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 8px; justify-content: space-around; box-shadow: 0 -6px 20px rgba(0,0,0,0.12);
+    }
+    @media (max-width: 980px) { .bottom-nav { display: flex; } }
+    .bnav-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      font-size: 0.72rem; font-weight: 700; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; padding: 4px 8px; border-radius: 10px; cursor: pointer;
+    }
+    .bnav-btn.active { color: var(--primary); background: var(--surface-2); }
+
+    .main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+    .spotlight-card {
+      background: var(--card-grad); color: #fff;
+      border-radius: 26px; padding: 26px; box-shadow: 0 18px 42px rgba(59, 91, 253, 0.24);
+      position: relative; overflow: hidden;
+    }
+    .spotlight-top {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+    }
+    .badge-pill {
+      background: rgba(255,255,255,0.18); padding: 5px 12px;
+      border-radius: 999px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.4px;
+    }
+    .thought-title-display {
+      font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;
+      color: #fde68a; font-weight: 800; margin-bottom: 8px;
+    }
+    .thought-en { font-size: 1.38rem; font-weight: 800; line-height: 1.42; margin-bottom: 10px; }
+    .thought-hi { font-size: 1.24rem; font-weight: 700; line-height: 1.5; color: #e0e7ff; margin-bottom: 12px; }
+    .thought-author { font-size: 0.88rem; font-weight: 700; color: #fde68a; margin-bottom: 14px; }
+
+    .explanation-panel {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 16px; padding: 14px 16px; margin-top: 12px; display: none;
+    }
+    .explanation-panel.visible { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .spotlight-actions {
+      display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.2); padding-top: 16px;
+    }
+    .glass-btn {
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.16); color: #fff;
+      padding: 8px 14px; border-radius: 12px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .glass-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
+    .glass-btn.solid { background: #fff; color: var(--primary); border-color: #fff; }
+
+    .panel-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    .panel-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    .panel-header h3 { font-size: 1.12rem; font-weight: 800; color: var(--primary); }
+    .voice-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
+      margin-bottom: 14px;
+    }
+    .control-group label {
+      display: block; font-size: 0.78rem; font-weight: 700;
+      color: var(--text-muted); margin-bottom: 5px;
+    }
+    .control-group select, .control-group input[type="range"], .control-group input[type="text"], .control-group input[type="date"], .control-group textarea {
+      width: 100%; padding: 9px 11px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 0.88rem;
+    }
+    .voice-transport { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn-primary {
+      background: var(--gradient); color: #fff; border: none;
+      padding: 9px 15px; border-radius: 12px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-soft {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 12px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-soft:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hub-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+    .hub-tab {
+      white-space: nowrap; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .hub-tab.active { background: var(--gradient); color: #fff; border-color: transparent; }
+    .hub-view { display: none; }
+    .hub-view.active { display: block; }
+
+    .library-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px;
+    }
+    .thought-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 8px; transition: transform 0.2s ease;
+    }
+    .thought-card:hover { transform: translateY(-2px); }
+    .card-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.74rem; font-weight: 800; color: var(--secondary);
+    }
+    .card-quote-en { font-weight: 700; font-size: 0.98rem; }
+    .card-quote-hi { font-weight: 600; font-size: 0.93rem; color: var(--text-muted); }
+    .card-footer {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto;
+      padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .mini-btn {
+      padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.78rem; font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .poster-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 720px) { .poster-wrap { grid-template-columns: 1fr; } }
+    #posterCanvas {
+      width: 100%; max-width: 440px; aspect-ratio: 1 / 1; border-radius: 16px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+
+    [data-display-lang="en"] .lang-hi { display: none !important; }
+    [data-display-lang="hi"] .lang-en { display: none !important; }
+
+    #toast {
+      position: fixed; bottom: 78px; right: 20px; z-index: 2000;
+      background: #111827; color: #fff; padding: 11px 18px; border-radius: 12px;
+      font-size: 0.86rem; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      opacity: 0; transform: translateY(15px); pointer-events: none; transition: all 0.25s ease;
+    }
+    @media (min-width: 981px) { #toast { bottom: 20px; } }
+    #toast.show { opacity: 1; transform: translateY(0); }
+    .mobile-menu-btn { display: none; }
+    @media (max-width: 980px) { .mobile-menu-btn { display: inline-flex; } }
+  </style>
+</head>
+<body data-display-lang="both">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="pill-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Open categories">☰</button>
+        <div class="brand-logo">🌟</div>
+        <div>
+          <h1>MOTIVATIONAL THOUGHTS UNIVERSE</h1>
+          <small>Science Centre Learning Hub · Guided by Vishwendra Sir</small>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button class="pill-btn active" data-lang-mode="both">🇮🇳🇬🇧 Both</button>
+        <button class="pill-btn" data-lang-mode="hi">🇮🇳 हिंदी</button>
+        <button class="pill-btn" data-lang-mode="en">🇬🇧 English</button>
+
+        <select id="bgThemeSelect" class="pill-btn" style="color:#111827;background:#fff;" aria-label="Background Theme">
+          <option value="royal">🎨 Royal Blue-Purple</option>
+          <option value="indigo">🌌 Deep Indigo</option>
+          <option value="sunrise">🌅 Sunrise Glow</option>
+          <option value="emerald">🌿 Fresh Emerald</option>
+        </select>
+
+        <button class="pill-btn" id="darkToggleBtn">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <h2>One Thought Can Change Your Day ✨</h2>
+        <p>हर दिन एक नया विचार, नई प्रेरणा और बेहतर बनने का एक अवसर। Bilingual thoughts with Hindi & English explanations, Voice Studio, HD Poster Generator, Daily Calendar & Personal Diary.</p>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-stat"><strong id="totalCountStat">55</strong><span>Thoughts</span></div>
+        <div class="hero-stat"><strong id="favCountStat">0</strong><span>Favourites</span></div>
+        <div class="hero-stat"><strong>6</strong><span>Hub Tools</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Thought Categories">
+      <div class="side-title">Explore Categories</div>
+      <button class="side-btn active" data-cat="All">🌟 All Thoughts</button>
+      <button class="side-btn" data-cat="Student Motivation">🎓 Student Motivation</button>
+      <button class="side-btn" data-cat="Teacher Motivation">👩‍🏫 Teacher Motivation</button>
+      <button class="side-btn" data-cat="Education & Knowledge">📚 Education & Knowledge</button>
+      <button class="side-btn" data-cat="Discipline & Hard Work">⏳ Discipline & Hard Work</button>
+      <button class="side-btn" data-cat="Success Thoughts">🏆 Success Thoughts</button>
+      <button class="side-btn" data-cat="Life Lessons">🧭 Life Lessons</button>
+      <button class="side-btn" data-cat="Positive Thinking">☀️ Positive Thinking</button>
+      <button class="side-btn" data-cat="Self Confidence">💪 Self Confidence</button>
+      <button class="side-btn" data-cat="Character">💎 Character & Values</button>
+      <button class="side-btn" data-cat="Inspirational Stories">📖 Inspirational Stories</button>
+      <button class="side-btn" data-cat="Famous Personalities">🏛️ Famous Personalities</button>
+      <button class="side-btn" data-cat="Morning Motivation">🌅 Morning Motivation</button>
+      <button class="side-btn" data-cat="Night Motivation">🌙 Night Motivation</button>
+    </aside>
+
+    <main class="main">
+      <section class="spotlight-card" id="spotlightCard" aria-live="polite">
+        <div class="spotlight-top">
+          <span class="badge-pill" id="spotBadge">🌞 THOUGHT #1 OF 55</span>
+          <span class="badge-pill" id="spotCategory">EDUCATION & KNOWLEDGE</span>
+        </div>
+
+        <div class="thought-title-display" id="spotTitle"></div>
+        <div class="thought-en lang-en" id="spotEn"></div>
+        <div class="thought-hi lang-hi" id="spotHi"></div>
+        <div class="thought-author" id="spotAuthor"></div>
+
+        <div class="explanation-panel" id="explanationPanel">
+          <strong style="display:block;color:#fde68a;margin-bottom:6px;">📚 Meaning & Explanation / व्याख्या:</strong>
+          <p class="lang-en" id="spotExpEn" style="margin-bottom:8px;font-size:0.95rem;"></p>
+          <p class="lang-hi" id="spotExpHi" style="font-size:0.95rem;color:#e0e7ff;"></p>
+        </div>
+
+        <div class="spotlight-actions">
+          <button class="glass-btn solid" id="spotListenBtn">🔊 Listen Thought</button>
+          <button class="glass-btn" id="spotExplainAudioBtn">🎧 Listen Explanation</button>
+          <button class="glass-btn" id="spotFlipBtn">↻ Flip / Explanation</button>
+          <button class="glass-btn" id="spotFavBtn">⭐ Save Favourite</button>
+          <button class="glass-btn" id="spotPosterBtn">🎨 Make Poster</button>
+          <button class="glass-btn" id="spotCopyBtn">📋 Copy</button>
+          <button class="glass-btn" id="spotWaBtn">📲 WhatsApp</button>
+          <button class="glass-btn" id="spotPrevBtn">← Prev</button>
+          <button class="glass-btn" id="spotNextBtn">Next →</button>
+        </div>
+      </section>
+
+      <section class="panel-card" id="voiceStudioSection">
+        <div class="panel-header">
+          <h3>🎙️ Professional Voice Studio (Shared Speech Controller)</h3>
+          <span id="voiceStatusBadge" style="font-size:0.8rem;font-weight:700;color:var(--secondary);">Ready · Manual Start Only</span>
+        </div>
+
+        <div class="voice-grid">
+          <div class="control-group">
+            <label for="voiceLangSelect">Narration Language</label>
+            <select id="voiceLangSelect">
+              <option value="both">Both (English → Hindi Sequential)</option>
+              <option value="hi-IN">Hindi Only (हिंदी)</option>
+              <option value="en-IN">English Only</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="voiceGenderSelect">Voice Hint (Device Dependent)</label>
+            <select id="voiceGenderSelect">
+              <option value="any">Default Device Voice</option>
+              <option value="female">Prefer Female (if listed)</option>
+              <option value="male">Prefer Male (if listed)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="voiceSystemSelect">Available Device Voice</label>
+            <select id="voiceSystemSelect"></select>
+          </div>
+          <div class="control-group">
+            <label for="voiceRateRange">Speed: <span id="rateVal">1.0x</span></label>
+            <input type="range" id="voiceRateRange" min="0.6" max="1.6" step="0.1" value="1.0" />
+          </div>
+          <div class="control-group">
+            <label for="voicePitchRange">Pitch: <span id="pitchVal">1.0</span></label>
+            <input type="range" id="voicePitchRange" min="0.7" max="1.4" step="0.1" value="1.0" />
+          </div>
+        </div>
+
+        <div class="voice-transport">
+          <button class="btn-primary" id="vsPlayThought">▶ Read Complete Thought</button>
+          <button class="btn-soft" id="vsPlayExplanation">📖 Read Full Explanation</button>
+          <button class="btn-soft" id="vsPauseBtn">⏸ Pause</button>
+          <button class="btn-soft" id="vsResumeBtn">⏯ Resume</button>
+          <button class="btn-soft" id="vsStopBtn" style="color:#dc2626;">■ Stop</button>
+        </div>
+      </section>
+
+      <section class="panel-card" id="smartHubSection">
+        <div class="panel-header">
+          <h3>✨ Smart Learning Hub</h3>
+          <span style="font-size:0.78rem;color:var(--text-muted);">Stored on device (IndexedDB + LocalStorage)</span>
+        </div>
+
+        <div class="hub-tabs">
+          <button class="hub-tab active" data-tab="library">📚 Thought Library</button>
+          <button class="hub-tab" data-tab="calendar">📅 Daily Calendar</button>
+          <button class="hub-tab" data-tab="favourites">⭐ Favourites</button>
+          <button class="hub-tab" data-tab="poster">🎨 HD Poster Studio</button>
+          <button class="hub-tab" data-tab="notes">📔 Personal Diary</button>
+          <button class="hub-tab" data-tab="anthem">🎵 Motivational Song</button>
+        </div>
+
+        <div class="hub-view active" id="tab-library">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <input type="search" id="thoughtSearchInput" placeholder="Search thoughts in English, Hindi, author, or category..." style="flex:1 1 260px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);" />
+            <select id="thoughtDropdown" style="flex:1 1 220px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);" aria-label="Jump to thought"></select>
+          </div>
+          <div class="library-grid" id="libraryGrid"></div>
+        </div>
+
+        <div class="hub-view" id="tab-calendar">
+          <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px;">
+            <div class="control-group" style="max-width:240px;">
+              <label for="calendarDateInput">Choose Date / तारीख चुनें</label>
+              <input type="date" id="calendarDateInput" />
+            </div>
+            <button class="btn-primary" id="openDateThoughtBtn">🌞 Open Thought for Date</button>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Select any calendar date to open its mapped thought in the spotlight card above.</p>
+        </div>
+
+        <div class="hub-view" id="tab-favourites">
+          <div class="library-grid" id="favouritesGrid"></div>
+        </div>
+
+        <div class="hub-view" id="tab-poster">
+          <div class="poster-wrap">
+            <div>
+              <div class="control-group" style="margin-bottom:12px;">
+                <label for="posterThemeSelect">Poster Theme</label>
+                <select id="posterThemeSelect">
+                  <option value="royal">Royal Blue & Purple</option>
+                  <option value="sunrise">Sunrise Warm Gradient</option>
+                  <option value="emerald">Emerald & Teal</option>
+                  <option value="midnight">Midnight Navy & Gold</option>
+                </select>
+              </div>
+              <div class="control-group" style="margin-bottom:12px;">
+                <label for="posterLangSelect">Poster Text Layout</label>
+                <select id="posterLangSelect">
+                  <option value="both">Bilingual (English + Hindi)</option>
+                  <option value="en">English Only</option>
+                  <option value="hi">Hindi Only (हिंदी)</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn-primary" id="renderPosterBtn">🎨 Render Poster</button>
+                <button class="btn-soft" id="downloadPosterBtn">⬇ Download PNG</button>
+                <button class="btn-soft" id="sharePosterBtn">↗ Share</button>
+              </div>
+            </div>
+            <canvas id="posterCanvas" width="1200" height="1200"></canvas>
+          </div>
+        </div>
+
+        <div class="hub-view" id="tab-notes">
+          <div class="control-group" style="margin-bottom:10px;">
+            <label for="reflectionInput">Personal Reflection / मेरी सीख (for active thought)</label>
+            <textarea id="reflectionInput" rows="3" placeholder="Write your reflection or note..."></textarea>
+          </div>
+          <button class="btn-primary" id="saveNoteBtn">💾 Save Note</button>
+          <div id="savedNotesList" style="margin-top:16px;display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+
+        <div class="hub-view" id="tab-anthem">
+          <div style="background:var(--surface-2);padding:18px;border-radius:16px;">
+            <h4 style="color:var(--primary);margin-bottom:8px;">🎵 Science Centre Learning Hub — Motivational Song</h4>
+            <p style="font-size:1.05rem;font-weight:700;line-height:1.8;margin-bottom:12px;">
+              चलो बढ़ें, हम आगे बढ़ें, सपनों को सच करके दिखाएँ।<br/>
+              मेहनत से हर मंजिल पाएँ, ज्ञान की रोशनी फैलाएँ।<br/>
+              रुकना नहीं, झुकना नहीं, मुश्किलों से डरना नहीं।<br/>
+              आज पढ़ेंगे, कल चमकेंगे, भारत का नाम करेंगे!
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-primary" id="playSongBtn">▶ Play Song / गीत सुनें</button>
+              <button class="btn-soft" id="stopSongBtn">■ Stop</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile Quick Navigation">
+    <button class="bnav-btn active" data-btab="library">🌟<span>Thoughts</span></button>
+    <button class="bnav-btn" data-btab="favourites">⭐<span>Favs</span></button>
+    <button class="bnav-btn" data-btab="poster">🎨<span>Poster</span></button>
+    <button class="bnav-btn" data-btab="notes">📔<span>Diary</span></button>
+    <button class="bnav-btn" id="bnavVoice">🎙️<span>Voice</span></button>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Register deployable same-origin Service Worker (no Blob URLs)
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./service-worker.js', { scope: './' }).catch(() => {});
+        });
+      }
+
+      // Preserved 55 Bilingual Thoughts
+      const THOUGHTS = [
+        { id: 1, category: "Education & Knowledge", title: "Knowledge Is True Power", en: "Education is the most powerful weapon which you can use to change the world.", hi: "शिक्षा सबसे शक्तिशाली हथियार है जिससे आप दुनिया को बदल सकते हैं।", expEn: "True education builds critical thinking, empathy, and the ability to solve real problems in society.", expHi: "सच्ची शिक्षा व्यक्ति में सोचने-समझने की क्षमता और समाज को बेहतर बनाने की शक्ति पैदा करती है।", author: "Nelson Mandela" },
+        { id: 2, category: "Student Motivation", title: "Small Steps Every Day", en: "Success is the sum of small efforts, repeated day in and day out.", hi: "सफलता प्रतिदिन किए गए छोटे-छोटे प्रयासों का योग है।", expEn: "Studying consistently for two focused hours every day beats cramming the night before an exam.", expHi: "परीक्षा से एक रात पहले रटने की बजाय रोज़ नियमित अभ्यास करना बड़ी सफलता दिलाता है।", author: "Robert Collier" },
+        { id: 3, category: "Famous Personalities", title: "Dream Before You Achieve", en: "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.", hi: "सपने देखो, सपने देखो, सपने देखो। सपने विचारों में बदलते हैं और विचार कर्म में परिवर्तित होते हैं।", expEn: "A clear goal sparks disciplined daily action until the vision becomes reality.", expHi: "जब लक्ष्य स्पष्ट होता है, तो हमारे विचार हमें निरंतर कर्म करने के लिए प्रेरित करते हैं।", author: "Dr. A.P.J. Abdul Kalam" },
+        { id: 4, category: "Teacher Motivation", title: "Sculptors of the Future", en: "A good teacher is like a candle—it consumes itself to light the way for others.", hi: "एक अच्छा शिक्षक मोमबत्ती की तरह होता है—वह स्वयं जलकर दूसरों के जीवन में प्रकाश फैलाता है।", expEn: "Teachers dedicate their patience and wisdom to ignite curiosity in every student.", expHi: "शिक्षक अपने धैर्य और ज्ञान से विद्यार्थियों के भविष्य को उज्ज्वल बनाते हैं।", author: "Mustafa Kemal Atatürk" },
+        { id: 5, category: "Discipline & Hard Work", title: "Bridge Between Goals & Results", en: "Discipline is the bridge between goals and accomplishment.", hi: "अनुशासन लक्ष्यों और उपलब्धियों के बीच का सेतु है।", expEn: "Without self-discipline, even the greatest talent remains unfulfilled.", expHi: "अनुशासन के बिना बड़ी से बड़ी प्रतिभा भी अपने लक्ष्य तक नहीं पहुँच पाती।", author: "Jim Rohn" },
+        { id: 6, category: "Self Confidence", title: "Believe in Your Potential", en: "Believe you can and you're halfway there.", hi: "विश्वास रखें कि आप कर सकते हैं, और आपने आधी मंजिल तय कर ली है।", expEn: "Self-belief removes fear and gives you courage to start difficult tasks.", expHi: "आत्मविश्वास मन का डर दूर करता है और कठिन कार्य शुरू करने का साहस देता है।", author: "Theodore Roosevelt" },
+        { id: 7, category: "Famous Personalities", title: "Arise and Awake", en: "Arise, awake, and stop not till the goal is reached.", hi: "उठो, जागो और तब तक मत रुको जब तक लक्ष्य प्राप्त न हो जाए।", expEn: "Stay alert, focused, and persistent despite obstacles on your path.", expHi: "बाधाओं से घबराए बिना पूरी ऊर्जा और एकाग्रता से अपने लक्ष्य की ओर बढ़ते रहें।", author: "Swami Vivekananda" },
+        { id: 8, category: "Positive Thinking", title: "Attitude Shapes Reality", en: "Keep your face always toward the sunshine—and shadows will fall behind you.", hi: "अपना मुख हमेशा सूर्य की रोशनी की ओर रखें—परछाइयाँ अपने आप पीछे छूट जाएँगी।", expEn: "Focusing on solutions rather than complaints transforms challenges into opportunities.", expHi: "समस्याओं की बजाय समाधान पर ध्यान केंद्रित करने से हर चुनौती अवसर बन जाती है।", author: "Walt Whitman" },
+        { id: 9, category: "Life Lessons", title: "Learn From Every Experience", en: "Do not judge me by my successes, judge me by how many times I fell down and got back up again.", hi: "मेरा आकलन मेरी सफलताओं से मत करो, बल्कि इस बात से करो कि मैं कितनी बार गिरकर फिर उठा हूँ।", expEn: "Resilience after failure is the truest measure of strength and character.", expHi: "असफलता के बाद पुनः उठकर प्रयास करना ही सच्चे साहस की पहचान है।", author: "Nelson Mandela" },
+        { id: 10, category: "Success Thoughts", title: "Action Defeats Doubt", en: "The secret of getting ahead is getting started.", hi: "आगे बढ़ने का सबसे बड़ा रहस्य है—शुरुआत करना।", expEn: "Breaking a big syllabus or project into one small starting step overcomes procrastination.", expHi: "किसी बड़े कार्य को छोटे हिस्से में बाँटकर तुरंत शुरू करना आलस्य को समाप्त करता है।", author: "Mark Twain" },
+        { id: 11, category: "Morning Motivation", title: "Fresh Canvas Every Dawn", en: "Every morning brings new potential, but if you dwell on the misfortunes of the day before, you tend to overlook tremendous opportunities.", hi: "हर सुबह नई संभावनाएँ लेकर आती है; कल की निराशा को छोड़कर आज के अवसरों को पहचानें।", expEn: "Start each morning with gratitude, a clear to-do list, and calm focus.", expHi: "प्रत्येक सुबह कृतज्ञता और स्पष्ट लक्ष्य के साथ दिन की शुरुआत करें।", author: "Harvey Mackay" },
+        { id: 12, category: "Night Motivation", title: "Reflect and Rest With Peace", en: "Finish each day and be done with it. You have done what you could; tomorrow is a new day.", hi: "हर दिन को शांति के साथ समाप्त करें। आपने अपना सर्वश्रेष्ठ प्रयास किया; कल एक नया दिन है।", expEn: "Review what you learned today, forgive mistakes, and sleep peacefully to recharge.", expHi: "रात को सोने से पहले दिन भर की सीख को याद करें और शांत मन से विश्राम करें।", author: "Ralph Waldo Emerson" },
+        { id: 13, category: "Character", title: "Integrity When Nobody Watches", en: "Character is doing the right thing when nobody's looking.", hi: "चरित्र वह है जब आप सही काम तब भी करते हैं जब कोई आपको देख नहीं रहा होता।", expEn: "Honesty in exams, work, and relationships builds lifelong respect.", expHi: "ईमानदारी और नैतिक मूल्य व्यक्ति को समाज में स्थायी सम्मान दिलाते हैं।", author: "J.C. Watts" },
+        { id: 14, category: "Education & Knowledge", title: "Curiosity Fuels Discovery", en: "The important thing is not to stop questioning. Curiosity has its own reason for existing.", hi: "सबसे महत्वपूर्ण बात यह है कि प्रश्न पूछना बंद न करें। जिज्ञासा के अस्तित्व का अपना कारण है।", expEn: "Asking 'why' and 'how' turns passive reading into deep scientific understanding.", expHi: "'क्यों' और 'कैसे' पूछने की आदत रटने की बजाय गहरी वैज्ञानिक समझ विकसित करती है।", author: "Albert Einstein" },
+        { id: 15, category: "Inspirational Stories", title: "The Bamboo Tree Lesson", en: "A Chinese bamboo tree grows roots underground for five years before shooting ninety feet into the sky in six weeks.", hi: "बाँस का पेड़ पाँच वर्षों तक ज़मीन के भीतर अपनी जड़ें मज़बूत करता है और फिर छह सप्ताह में आसमान छू लेता है।", expEn: "Invisible preparation today builds the foundation for visible success tomorrow.", expHi: "आज की शांत और अदृश्य मेहनत ही कल की बड़ी सफलता की नींव बनती है।", author: "Traditional Parable" },
+        { id: 16, category: "Student Motivation", title: "Mistakes Are Proof of Effort", en: "Anyone who has never made a mistake has never tried anything new.", hi: "जिसने कभी कोई गलती नहीं की, उसने कभी कुछ नया करने की कोशिश ही नहीं की।", expEn: "Every wrong practice question teaches you what to revise before the final test.", expHi: "अभ्यास के दौरान होने वाली गलतियाँ हमें अपनी कमज़ोरियों को सुधारने का अवसर देती हैं।", author: "Albert Einstein" },
+        { id: 17, category: "Teacher Motivation", title: "Inspiring Curiosity", en: "The art of teaching is the art of assisting discovery.", hi: "शिक्षण की कला वास्तव में विद्यार्थियों को स्वयं खोज करने में सहायता करने की कला है।", expEn: "Great educators guide learners to think independently rather than merely memorize.", expHi: "श्रेष्ठ शिक्षक विद्यार्थियों को केवल याद कराने की बजाय स्वयं सोचने की प्रेरणा देते हैं।", author: "Mark Van Doren" },
+        { id: 18, category: "Discipline & Hard Work", title: "Value of Every Minute", en: "Lost wealth may be replaced by industry, lost knowledge by study, but lost time is gone forever.", hi: "खोया हुआ धन परिश्रम से, खोया ज्ञान अध्ययन से वापस मिल सकता है, पर बीता समय कभी लौटकर नहीं आता।", expEn: "Respecting your daily timetable is the hallmark of every top achiever.", expHi: "समय का सदुपयोग और नियमित दिनचर्या ही हर सफल विद्यार्थी की पहचान है।", author: "Samuel Smiles" },
+        { id: 19, category: "Success Thoughts", title: "Preparation Meets Opportunity", en: "Luck is what happens when preparation meets opportunity.", hi: "सौभाग्य तब जन्म लेता है जब आपकी तैयारी को सही अवसर मिलता है।", expEn: "Consistent study ensures you are ready whenever competitive exams or opportunities arrive.", expHi: "निरंतर तैयारी आपको हर परीक्षा और अवसर के लिए सदैव तैयार रखती है।", author: "Seneca" },
+        { id: 20, category: "Self Confidence", title: "Courage Over Fear", en: "Courage is not the absence of fear, but the triumph over it.", hi: "साहस डर की अनुपस्थिति नहीं, बल्कि डर पर विजय प्राप्त करना है।", expEn: "Speaking on stage or solving tough problems despite nervousness builds real confidence.", expHi: "घबराहट के बावजूद मंच पर बोलना या कठिन प्रश्न हल करना ही सच्चा आत्मविश्वास है।", author: "Nelson Mandela" },
+        { id: 21, category: "Famous Personalities", title: "Shine Like the Sun", en: "If you want to shine like a sun, first burn like a sun.", hi: "यदि आप सूर्य की तरह चमकना चाहते हैं, तो पहले सूर्य की तरह तपना सीखें।", expEn: "Extraordinary achievements demand dedicated hard work and perseverance.", expHi: "असाधारण उपलब्धियों के लिए कठोर परिश्रम और तपस्या आवश्यक है।", author: "Dr. A.P.J. Abdul Kalam" },
+        { id: 22, category: "Positive Thinking", title: "Focus on What You Control", en: "You cannot control every wave, but you can learn to surf.", hi: "आप हर लहर को नियंत्रित नहीं कर सकते, लेकिन आप लहरों पर तैरना सीख सकते हैं।", expEn: "Invest your energy in your own effort, revision, and attitude.", expHi: "अपनी ऊर्जा उन चीज़ों पर लगाएँ जो आपके नियंत्रण में हैं—आपकी मेहनत और आपका दृष्टिकोण।", author: "Jon Kabat-Zinn" },
+        { id: 23, category: "Life Lessons", title: "Humility With Knowledge", en: "A tree laden with fruits always bends down; true wisdom always brings humility.", hi: "फलों से लदा वृक्ष सदैव झुक जाता है; सच्चा ज्ञान हमेशा विनम्रता लाता है।", expEn: "The more we learn, the kinder and more respectful we become toward others.", expHi: "सच्चा ज्ञान व्यक्ति को अहंकारी नहीं, बल्कि विनम्र और सहयोगी बनाता है।", author: "Indian Proverb" },
+        { id: 24, category: "Inspirational Stories", title: "The Sculptor and the Stone", en: "A sculptor sees a masterpiece inside a rough block of marble and patiently chips away everything unnecessary.", hi: "एक मूर्तिकार अनगढ़ पत्थर के भीतर छिपी सुंदर मूर्ति को देखता है और धैर्यपूर्वक अनावश्यक हिस्से हटाता है।", expEn: "Self-improvement is removing distractions so your true potential shines through.", expHi: "आत्म-सुधार का अर्थ है अनावश्यक विकर्षणों को हटाकर अपनी वास्तविक प्रतिभा को निखारना।", author: "Inspirational Parable" },
+        { id: 25, category: "Morning Motivation", title: "Win the First Hour", en: "Win the morning and you win the day.", hi: "सुबह को जीत लें, तो पूरा दिन आपकी मुट्ठी में होगा।", expEn: "Reading, revising, or exercising in the quiet morning hours sets a productive tone.", expHi: "सुबह के शांत वातावरण में अध्ययन या व्यायाम करने से पूरा दिन ऊर्जावान रहता है।", author: "Tim Ferriss" },
+        { id: 26, category: "Night Motivation", title: "Gratitude Before Sleep", en: "Count your blessings instead of your worries before you close your eyes.", hi: "आँखें बंद करने से पहले अपनी चिंताओं की नहीं, बल्कि अपने आशीर्वादों और उपलब्धियों की गिनती करें।", expEn: "A calm, grateful mind recovers faster and wakes up sharper.", expHi: "कृतज्ञता का भाव मन को शांत करता है और अगली सुबह नई ऊर्जा से भर देता है।", author: "Wisdom Tradition" },
+        { id: 27, category: "Character", title: "Truth Always Triumphs", en: "Satyameva Jayate — Truth alone triumphs, not falsehood.", hi: "सत्यमेव जयते — अंततः सत्य की ही विजय होती है, असत्य की नहीं।", expEn: "Standing by truth builds unshakeable inner strength and trust.", expHi: "सत्य के मार्ग पर चलने से व्यक्ति के भीतर अटूट आत्मबल और विश्वास उत्पन्न होता है।", author: "Mundaka Upanishad" },
+        { id: 28, category: "Education & Knowledge", title: "Roots and Fruits of Learning", en: "The roots of education are bitter, but the fruit is sweet.", hi: "शिक्षा की जड़ें कड़वी होती हैं, लेकिन उसका फल अत्यंत मीठा होता है।", expEn: "Hard study today leads to freedom, dignity, and lifelong opportunities.", expHi: "आज का कठिन अध्ययन भविष्य में सम्मान, आत्मनिर्भरता और उज्ज्वल अवसर प्रदान करता है।", author: "Aristotle" },
+        { id: 29, category: "Student Motivation", title: "Compare With Yesterday", en: "Don't compare your chapter 1 to someone else's chapter 20. Compete with who you were yesterday.", hi: "अपने पहले अध्याय की तुलना किसी और के बीसवें अध्याय से न करें; अपनी तुलना कल के स्वयं से करें।", expEn: "Steady personal progress matters far more than unhealthy peer comparison.", expHi: "दूसरों से ईर्ष्या करने की बजाय स्वयं में प्रतिदिन सुधार लाना ही सच्ची प्रगति है।", author: "Modern Wisdom" },
+        { id: 30, category: "Teacher Motivation", title: "Touching Eternity", en: "A teacher affects eternity; he can never tell where his influence stops.", hi: "एक शिक्षक अनंत काल को प्रभावित करता है; वह कभी नहीं जान सकता कि उसका प्रभाव कहाँ तक जाएगा।", expEn: "One encouraging word from a teacher can transform a student's entire life.", expHi: "शिक्षक के प्रेरणादायक शब्द किसी विद्यार्थी के पूरे जीवन की दिशा बदल सकते हैं।", author: "Henry Adams" },
+        { id: 31, category: "Discipline & Hard Work", title: "Excellence Is a Habit", en: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", hi: "हम वही हैं जो हम बार-बार करते हैं। इसलिए श्रेष्ठता कोई एक कार्य नहीं, बल्कि एक आदत है।", expEn: "Daily neat notes, punctuality, and revision create automatic excellence.", expHi: "रोज़ाना समय पर अध्ययन और अभ्यास करने की आदत ही हमें श्रेष्ठ बनाती है।", author: "Will Durant" },
+        { id: 32, category: "Success Thoughts", title: "Perseverance Wins", en: "It always seems impossible until it's done.", hi: "जब तक कोई कार्य पूरा नहीं हो जाता, तब तक वह असंभव ही लगता है।", expEn: "Every scientific breakthrough and exam topper journey once looked difficult at the start.", expHi: "हर बड़ी सफलता शुरुआत में कठिन लगती है, पर निरंतर प्रयास से संभव हो जाती है।", author: "Nelson Mandela" },
+        { id: 33, category: "Self Confidence", title: "Your Voice Matters", en: "No one can make you feel inferior without your consent.", hi: "आपकी सहमति के बिना कोई भी आपको हीन महसूस नहीं करा सकता।", expEn: "Know your strengths, keep improving your skills, and walk with dignity.", expHi: "अपनी योग्यताओं को पहचानें, निरंतर सीखते रहें और आत्मसम्मान के साथ आगे बढ़ें।", author: "Eleanor Roosevelt" },
+        { id: 34, category: "Famous Personalities", title: "Be the Change", en: "Be the change that you wish to see in the world.", hi: "स्वयं वह बदलाव बनें जो आप दुनिया में देखना चाहते हैं।", expEn: "Cleanliness, kindness, and honesty start with our own daily habits.", expHi: "स्वच्छता, ईमानदारी और अनुशासन की शुरुआत हमें स्वयं अपने आचरण से करनी चाहिए।", author: "Mahatma Gandhi" },
+        { id: 35, category: "Positive Thinking", title: "Every Cloud Has a Silver Lining", en: "Optimism is the faith that leads to achievement. Nothing can be done without hope and confidence.", hi: "आशावाद वह विश्वास है जो उपलब्धि की ओर ले जाता है। आशा और आत्मविश्वास के बिना कुछ भी संभव नहीं।", expEn: "Hopeful minds spot solutions even during setbacks.", expHi: "आशावादी दृष्टिकोण कठिन परिस्थितियों में भी आगे बढ़ने का मार्ग खोज लेता है।", author: "Helen Keller" },
+        { id: 36, category: "Life Lessons", title: "Kindness Costs Nothing", en: "No act of kindness, no matter how small, is ever wasted.", hi: "दयालुता का कोई भी कार्य, चाहे कितना भी छोटा क्यों न हो, कभी व्यर्थ नहीं जाता।", expEn: "Helping a classmate understand a concept strengthens both hearts and minds.", expHi: "किसी सहपाठी की मदद करना और विनम्र व्यवहार रखना जीवन को सार्थक बनाता है।", author: "Aesop" },
+        { id: 37, category: "Inspirational Stories", title: "The Cracked Pot", en: "A water bearer's cracked pot felt ashamed of leaking water, until it saw wildflowers blooming along its side of the path.", hi: "एक घड़े को अपनी दरार से पानी रिसने पर दुख था, पर उसी रिसते पानी से रास्ते के किनारे सुंदर फूल खिल उठे।", expEn: "Even our perceived weaknesses can bring unexpected beauty when used with sincerity.", expHi: "ईमानदारी से किया गया प्रयास हमारी कमियों को भी सकारात्मक परिणाम में बदल सकता है।", author: "Indian Folk Tale" },
+        { id: 38, category: "Morning Motivation", title: "Purposeful Awakening", en: "Wake up with determination. Go to bed with satisfaction.", hi: "दृढ़ संकल्प के साथ जागें और संतुष्टि के साथ सोएँ।", expEn: "Set clear morning intentions and fulfill them honestly before nightfall.", expHi: "सुबह स्पष्ट संकल्प लें और दिन भर ईमानदारी से मेहनत कर संतुष्टि प्राप्त करें।", author: "George Lorimer" },
+        { id: 39, category: "Night Motivation", title: "Tomorrow Needs Your Rest", en: "Rest is not idleness; it is the recharge that powers tomorrow's focus.", hi: "विश्राम आलस्य नहीं है; यह वह ऊर्जा है जो कल की एकाग्रता को शक्ति देती है।", expEn: "Healthy sleep consolidates memory and sharpens problem-solving skills.", expHi: "पर्याप्त और शांत नींद मस्तिष्क की स्मरण शक्ति को मज़बूत बनाती है।", author: "John Lubbock" },
+        { id: 40, category: "Character", title: "Respect Parents and Elders", en: "Gratitude to parents and teachers is the foundation of a noble life.", hi: "माता-पिता और गुरुजनों के प्रति कृतज्ञता ही श्रेष्ठ जीवन की आधारशिला है।", expEn: "Honoring those who nurture and guide us keeps us grounded in every success.", expHi: "अपने माता-पिता और शिक्षकों का सम्मान हमें हर सफलता में विनम्र बनाए रखता है।", author: "Indian Wisdom" },
+        { id: 41, category: "Education & Knowledge", title: "Reading Opens Worlds", en: "A room without books is like a body without a soul.", hi: "पुस्तकों के बिना एक कमरा बिना आत्मा के शरीर के समान है।", expEn: "Good books connect you with the greatest minds across centuries.", expHi: "अच्छी पुस्तकें हमें हर युग के महान विचारकों के अनुभवों से जोड़ती हैं।", author: "Marcus Tullius Cicero" },
+        { id: 42, category: "Student Motivation", title: "Focus Beats Distraction", en: "Where focus goes, energy flows.", hi: "जहाँ आपका ध्यान जाता है, वहीं आपकी ऊर्जा प्रवाहित होती है।", expEn: "Putting away phone distractions during study hours doubles learning speed.", expHi: "अध्ययन के समय मोबाइल और विकर्षणों से दूर रहने से सीखने की गति दोगुनी हो जाती है।", author: "Tony Robbins" },
+        { id: 43, category: "Discipline & Hard Work", title: "Sweat Today, Smile Tomorrow", en: "Hard work beats talent when talent doesn't work hard.", hi: "कठिन परिश्रम प्रतिभा को भी पीछे छोड़ देता है जब प्रतिभा परिश्रम नहीं करती।", expEn: "Consistent practice elevates ordinary learners to extraordinary heights.", expHi: "निरंतर अभ्यास एक सामान्य विद्यार्थी को भी असाधारण ऊँचाइयों तक पहुँचा देता है।", author: "Tim Notke" },
+        { id: 44, category: "Success Thoughts", title: "Turn Obstacles Into Stepping Stones", en: "The obstacle is the way.", hi: "बाधा ही आगे बढ़ने का मार्ग है।", expEn: "Difficult chapters and tough mock tests prepare you for real success.", expHi: "कठिन विषय और चुनौतियाँ हमें वास्तविक सफलता के लिए तैयार करती हैं।", author: "Marcus Aurelius" },
+        { id: 45, category: "Self Confidence", title: "Stand Tall in Truth", en: "You are braver than you believe, stronger than you seem, and smarter than you think.", hi: "आप जितना मानते हैं उससे अधिक साहसी हैं, जितना दिखते हैं उससे अधिक मज़बूत हैं, और जितना सोचते हैं उससे अधिक बुद्धिमान हैं।", expEn: "Trust the preparation you have put in and face challenges calmly.", expHi: "अपनी तैयारी पर भरोसा रखें और शांत मन से हर चुनौती का सामना करें।", author: "A.A. Milne" },
+        { id: 46, category: "Famous Personalities", title: "Vision With Courage", en: "Strength does not come from physical capacity. It comes from an indomitable will.", hi: "शक्ति शारीरिक क्षमता से नहीं आती, बल्कि अदम्य इच्छाशक्ति से आती है।", expEn: "Firm determination overcomes resource limits and hardship.", expHi: "दृढ़ इच्छाशक्ति हर अभाव और कठिनाई पर विजय प्राप्त कर सकती है।", author: "Mahatma Gandhi" },
+        { id: 47, category: "Positive Thinking", title: "Plant Seeds of Hope", en: "Even if I knew that tomorrow the world would go to pieces, I would still plant my apple tree.", hi: "यदि मुझे पता हो कि कल दुनिया बिखर जाएगी, तब भी मैं आज अपना सेब का पेड़ ज़रूर लगाऊँगा।", expEn: "Never stop doing good work regardless of temporary uncertainty.", expHi: "परिस्थितियाँ कैसी भी हों, सकारात्मक और रचनात्मक कार्य कभी बंद न करें।", author: "Martin Luther" },
+        { id: 48, category: "Life Lessons", title: "Listen More, Speak Wisely", en: "We have two ears and one mouth so that we can listen twice as much as we speak.", hi: "हमारे पास दो कान और एक मुँह इसलिए हैं ताकि हम बोलने से दोगुना सुन सकें।", expEn: "Attentive listening in class and life prevents misunderstandings.", expHi: "ध्यानपूर्वक सुनने की कला कक्षा और जीवन दोनों में ज्ञान बढ़ाती है।", author: "Epictetus" },
+        { id: 49, category: "Inspirational Stories", title: "The Starfish Thrower", en: "Throwing one stranded starfish back into the ocean may not change the whole beach, but it changes the world for that one starfish.", hi: "समुद्र तट पर फंसी एक स्टारफिश को वापस पानी में डालने से पूरा तट न बदले, पर उस एक जीव की दुनिया बदल जाती है।", expEn: "Helping even one learner succeed creates real, meaningful impact.", expHi: "किसी एक विद्यार्थी के जीवन में भी सकारात्मक बदलाव लाना अत्यंत सार्थक है।", author: "Loren Eiseley" },
+        { id: 50, category: "Teacher Motivation", title: "Lighting Lamps of Wisdom", en: "Education is not the filling of a pail, but the lighting of a fire.", hi: "शिक्षा किसी बर्तन को भरने जैसा नहीं, बल्कि ज्ञान की ज्योति प्रज्वलित करने जैसा है।", expEn: "True teaching awakens lifelong love for learning.", expHi: "सच्चा शिक्षण विद्यार्थी के भीतर आजीवन सीखने की ललक जगाता है।", author: "W.B. Yeats" },
+        { id: 51, category: "Morning Motivation", title: "Today Is Your Opportunity", en: "With the new day comes new strength and new thoughts.", hi: "नए दिन के साथ नई शक्ति और नए विचार आते हैं।", expEn: "Leave yesterday's fatigue behind and embrace today's possibilities.", expHi: "कल की थकान को पीछे छोड़कर आज की नई संभावनाओं का स्वागत करें।", author: "Eleanor Roosevelt" },
+        { id: 52, category: "Night Motivation", title: "Calm Mind, Clear Tomorrow", en: "Peace comes from within. Do not seek it without.", hi: "शांति भीतर से आती है, इसे बाहर मत खोजो।", expEn: "End your night with quiet reflection rather than worry.", expHi: "रात का अंत चिंता के बजाय शांत आत्मचिंतन के साथ करें।", author: "Gautama Buddha" },
+        { id: 53, category: "Character", title: "Patience and Perseverance", en: "Rivers know this: there is no hurry. We shall get there some day.", hi: "नदियाँ यह जानती हैं कि कोई जल्दबाज़ी नहीं है; निरंतर बहते रहने से मंजिल मिल ही जाती है।", expEn: "Steady, unhurried persistence always reaches its destination.", expHi: "धैर्य और निरंतरता के साथ आगे बढ़ने वाला व्यक्ति अवश्य अपने लक्ष्य तक पहुँचता है।", author: "A.A. Milne" },
+        { id: 54, category: "Education & Knowledge", title: "Practice Perfects Skill", en: "Tell me and I forget, teach me and I may remember, involve me and I learn.", hi: "मुझे बताओ और मैं भूल जाऊँगा, मुझे सिखाओ और शायद मुझे याद रहे, मुझे शामिल करो और मैं सीख जाऊँगा।", expEn: "Hands-on practice, experiments, and active note-making create lasting mastery.", expHi: "स्वयं अभ्यास और प्रयोग करने से सीखा गया ज्ञान सदा के लिए स्थायी हो जाता है।", author: "Benjamin Franklin" },
+        { id: 55, category: "Success Thoughts", title: "Rise Every Time", en: "Our greatest glory is not in never falling, but in rising every time we fall.", hi: "हमारी सबसे बड़ी महिमा कभी न गिरने में नहीं, बल्कि हर बार गिरकर उठने में है।", expEn: "Keep moving forward with courage, discipline, and faith in your journey.", expHi: "साहस, अनुशासन और आत्मविश्वास के साथ निरंतर आगे बढ़ते रहें।", author: "Confucius" }
+      ];
+
+      // Extensible content hook: admins can append additional thoughts with unique IDs (>= 56)
+      // without modifying existing IDs 1..55 or breaking saved favourites.
+      const CUSTOM_THOUGHTS_EXTENSION = Array.isArray(window.SCIENCE_CENTRE_EXTRA_THOUGHTS)
+        ? window.SCIENCE_CENTRE_EXTRA_THOUGHTS
+        : [];
+
+      const ALL_THOUGHTS = (() => {
+        const map = new Map();
+        for (const t of THOUGHTS) {
+          if (t && typeof t.id !== 'undefined') map.set(t.id, t);
+        }
+        for (const extra of CUSTOM_THOUGHTS_EXTENSION) {
+          if (extra && typeof extra.id !== 'undefined' && !map.has(extra.id) && extra.en && extra.hi) {
+            map.set(extra.id, {
+              id: extra.id,
+              category: extra.category || 'Education & Knowledge',
+              title: extra.title || 'Inspiring Thought',
+              en: String(extra.en),
+              hi: String(extra.hi),
+              expEn: String(extra.expEn || extra.en),
+              expHi: String(extra.expHi || extra.hi),
+              author: extra.author ? String(extra.author) : ''
+            });
+          }
+        }
+        return Array.from(map.values());
+      })();
+
+      const KEYS = { FAVS: 'mtu_favs_v2', NOTES: 'mtu_notes_v2', PREFS: 'mtu_prefs_v2' };
+
+      const DB = {
+        db: null,
+        open() {
+          return new Promise(resolve => {
+            if (!('indexedDB' in window)) return resolve(null);
+            try {
+              const req = indexedDB.open('ThoughtsUniverseDB_2026', 1);
+              req.onupgradeneeded = e => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+              };
+              req.onsuccess = e => { this.db = e.target.result; resolve(this.db); };
+              req.onerror = () => resolve(null);
+            } catch { resolve(null); }
+          });
+        },
+        async set(k, v) {
+          try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+          if (!this.db) return;
+          try {
+            const tx = this.db.transaction('kv', 'readwrite');
+            tx.objectStore('kv').put(v, k);
+          } catch {}
+        },
+        async get(k, fb) {
+          if (this.db) {
+            try {
+              const val = await new Promise(res => {
+                const tx = this.db.transaction('kv', 'readonly');
+                const r = tx.objectStore('kv').get(k);
+                r.onsuccess = () => res(r.result);
+                r.onerror = () => res(undefined);
+              });
+              if (val !== undefined) return val;
+            } catch {}
+          }
+          try {
+            const raw = localStorage.getItem(k);
+            return raw ? JSON.parse(raw) : fb;
+          } catch { return fb; }
+        }
+      };
+
+      const state = {
+        currentIdx: 0,
+        category: 'All',
+        search: '',
+        displayLang: 'both',
+        theme: 'light',
+        bg: 'royal',
+        favs: [],
+        notes: {}
+      };
+
+      const now = new Date();
+      const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+      state.currentIdx = dayOfYear % ALL_THOUGHTS.length;
+
+      const $ = id => document.getElementById(id);
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function toast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove('show'), 2600);
+      }
+
+      // Shared Speech Controller supporting English, Hindi, and sequential Both playback
+      const VoiceStudio = {
+        voices: [],
+        queue: [],
+        active: false,
+        init() {
+          if (!('speechSynthesis' in window)) {
+            $('voiceStatusBadge').textContent = 'SpeechSynthesis not supported';
+            return;
+          }
+          const load = () => {
+            this.voices = window.speechSynthesis.getVoices() || [];
+            this.populateVoiceList();
+          };
+          load();
+          window.speechSynthesis.onvoiceschanged = load;
+        },
+        pickVoiceForLang(langCode) {
+          const prefix = langCode.split('-')[0].toLowerCase();
+          const candidates = this.voices.filter(v => (v.lang || '').toLowerCase().startsWith(prefix));
+          const list = candidates.length ? candidates : this.voices;
+          if (!list.length) return null;
+
+          const genderPref = $('voiceGenderSelect').value;
+          if (genderPref !== 'any') {
+            const matched = list.find(v => {
+              const n = (v.name || '').toLowerCase();
+              return genderPref === 'female'
+                ? (n.includes('female') || n.includes('kalpana') || n.includes('swara') || n.includes('heera') || n.includes('zira') || n.includes('samantha'))
+                : (n.includes('male') || n.includes('hemant') || n.includes('madhur') || n.includes('ravi') || n.includes('david'));
+            });
+            if (matched) return matched;
+          }
+          return list[0];
+        },
+        populateVoiceList() {
+          const sel = $('voiceSystemSelect');
+          const mode = $('voiceLangSelect').value;
+          if (!this.voices.length) {
+            sel.innerHTML = '<option value="auto">Default System Voice</option>';
+            return;
+          }
+          const filtered = mode === 'both'
+            ? this.voices
+            : this.voices.filter(v => (v.lang || '').toLowerCase().startsWith(mode.split('-')[0].toLowerCase()));
+          const list = filtered.length ? filtered : this.voices;
+          sel.innerHTML = `<option value="auto">Auto-match selected language</option>` + list.map(v => {
+            const idx = this.voices.indexOf(v);
+            return `<option value="${idx}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`;
+          }).join('');
+        },
+        stop() {
+          this.queue = [];
+          this.active = false;
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
+          $('voiceStatusBadge').textContent = 'Stopped';
+        },
+        speakSequence(segments) {
+          if (!('speechSynthesis' in window)) {
+            toast('Browser speech narration is unavailable on this device.');
+            return;
+          }
+          this.stop();
+          this.queue = segments.filter(s => s && s.text && s.text.trim());
+          if (!this.queue.length) return;
+          this.active = true;
+          this._playNext();
+        },
+        _playNext() {
+          if (!this.active || !this.queue.length) {
+            this.active = false;
+            $('voiceStatusBadge').textContent = 'Finished';
+            return;
+          }
+          const seg = this.queue.shift();
+          const utter = new SpeechSynthesisUtterance(seg.text);
+          utter.lang = seg.lang;
+          utter.rate = parseFloat($('voiceRateRange').value) || 1.0;
+          utter.pitch = parseFloat($('voicePitchRange').value) || 1.0;
+
+          const selectedOpt = $('voiceSystemSelect').value;
+          if (selectedOpt !== 'auto' && this.voices[Number(selectedOpt)]) {
+            const chosen = this.voices[Number(selectedOpt)];
+            if ((chosen.lang || '').toLowerCase().startsWith(seg.lang.split('-')[0].toLowerCase())) {
+              utter.voice = chosen;
+            } else {
+              utter.voice = this.pickVoiceForLang(seg.lang);
+            }
+          } else {
+            utter.voice = this.pickVoiceForLang(seg.lang);
+          }
+
+          utter.onstart = () => {
+            $('voiceStatusBadge').textContent = `🔊 Speaking (${seg.lang})...`;
+          };
+          utter.onend = () => {
+            if (this.active) this._playNext();
+          };
+          utter.onerror = () => {
+            $('voiceStatusBadge').textContent = `Voice unavailable for ${seg.lang}`;
+            if (this.active) this._playNext();
+          };
+          window.speechSynthesis.speak(utter);
+        },
+        speakThought(thought, forceSingleLang = null) {
+          const mode = forceSingleLang || $('voiceLangSelect').value;
+          if (mode === 'both') {
+            this.speakSequence([
+              { text: thought.en, lang: 'en-IN' },
+              { text: thought.hi, lang: 'hi-IN' }
+            ]);
+          } else if (mode === 'hi-IN') {
+            this.speakSequence([{ text: thought.hi, lang: 'hi-IN' }]);
+          } else {
+            this.speakSequence([{ text: thought.en, lang: 'en-IN' }]);
+          }
+        },
+        speakExplanation(thought, forceSingleLang = null) {
+          const mode = forceSingleLang || $('voiceLangSelect').value;
+          if (mode === 'both') {
+            this.speakSequence([
+              { text: thought.expEn, lang: 'en-IN' },
+              { text: thought.expHi, lang: 'hi-IN' }
+            ]);
+          } else if (mode === 'hi-IN') {
+            this.speakSequence([{ text: thought.expHi, lang: 'hi-IN' }]);
+          } else {
+            this.speakSequence([{ text: thought.expEn, lang: 'en-IN' }]);
+          }
+        },
+        pause() {
+          if ('speechSynthesis' in window && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+            window.speechSynthesis.pause();
+            $('voiceStatusBadge').textContent = '⏸ Paused';
+          }
+        },
+        resume() {
+          if ('speechSynthesis' in window && window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+            $('voiceStatusBadge').textContent = '🔊 Resumed';
+          }
+        }
+      };
+
+      function currentThought() {
+        return ALL_THOUGHTS[state.currentIdx] || ALL_THOUGHTS[0];
+      }
+
+      function renderSpotlight() {
+        const t = currentThought();
+        $('spotBadge').textContent = `🌞 THOUGHT #${t.id} OF ${ALL_THOUGHTS.length}`;
+        $('spotCategory').textContent = t.category.toUpperCase();
+        $('spotTitle').textContent = t.title;
+        $('spotEn').textContent = `“${t.en}”`;
+        $('spotHi').textContent = `“${t.hi}”`;
+        $('spotAuthor').textContent = t.author ? `— ${t.author}` : '';
+        $('spotExpEn').textContent = t.expEn;
+        $('spotExpHi').textContent = t.expHi;
+        $('spotFavBtn').textContent = state.favs.includes(t.id) ? '★ Favourited' : '⭐ Save Favourite';
+        $('favCountStat').textContent = state.favs.length;
+        $('reflectionInput').value = state.notes[t.id] || '';
+        renderNotesList();
+        renderPoster();
+      }
+
+      function renderLibrary() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = ALL_THOUGHTS.filter(t => {
+          const catOk = state.category === 'All' || t.category === state.category;
+          const qOk = !q ||
+            t.en.toLowerCase().includes(q) ||
+            t.hi.toLowerCase().includes(q) ||
+            t.title.toLowerCase().includes(q) ||
+            t.category.toLowerCase().includes(q) ||
+            (t.author && t.author.toLowerCase().includes(q));
+          return catOk && qOk;
+        });
+
+        const grid = $('libraryGrid');
+        if (!filtered.length) {
+          grid.innerHTML = `<p style="grid-column:1/-1;color:var(--text-muted);padding:18px;text-align:center;">No thoughts match this filter.</p>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(t => {
+          const isFav = state.favs.includes(t.id);
+          return `
+            <article class="thought-card">
+              <div class="card-top">
+                <span>#${t.id} · ${escapeHtml(t.category)}</span>
+                <span>${escapeHtml(t.author || '')}</span>
+              </div>
+              <div class="card-quote-en lang-en">“${escapeHtml(t.en)}”</div>
+              <div class="card-quote-hi lang-hi">“${escapeHtml(t.hi)}”</div>
+              <div class="card-footer">
+                <button class="mini-btn" data-select-id="${t.id}">✨ Open</button>
+                <button class="mini-btn" data-listen-id="${t.id}">🔊 Listen</button>
+                <button class="mini-btn" data-fav-id="${t.id}">${isFav ? '★ Saved' : '☆ Fav'}</button>
+                <button class="mini-btn" data-wa-id="${t.id}">📲 Share</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-select-id]').forEach(b => b.addEventListener('click', () => {
+          const idx = ALL_THOUGHTS.findIndex(x => x.id === Number(b.dataset.selectId));
+          if (idx >= 0) { VoiceStudio.stop(); state.currentIdx = idx; renderSpotlight(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        }));
+        grid.querySelectorAll('[data-listen-id]').forEach(b => b.addEventListener('click', () => {
+          const item = ALL_THOUGHTS.find(x => x.id === Number(b.dataset.listenId));
+          if (item) VoiceStudio.speakThought(item);
+        }));
+        grid.querySelectorAll('[data-fav-id]').forEach(b => b.addEventListener('click', () => toggleFav(Number(b.dataset.favId))));
+        grid.querySelectorAll('[data-wa-id]').forEach(b => b.addEventListener('click', () => {
+          const item = ALL_THOUGHTS.find(x => x.id === Number(b.dataset.waId));
+          if (item) shareThoughtWhatsApp(item);
+        }));
+      }
+
+      async function toggleFav(id) {
+        const i = state.favs.indexOf(id);
+        if (i >= 0) { state.favs.splice(i, 1); toast('Removed from Favourites.'); }
+        else { state.favs.push(id); toast('Saved to Favourites.'); }
+        await DB.set(KEYS.FAVS, state.favs);
+        renderSpotlight();
+        renderLibrary();
+        renderFavourites();
+      }
+
+      function renderFavourites() {
+        const items = ALL_THOUGHTS.filter(t => state.favs.includes(t.id));
+        const box = $('favouritesGrid');
+        if (!items.length) {
+          box.innerHTML = `<p style="grid-column:1/-1;color:var(--text-muted);padding:16px;">No favourites saved yet.</p>`;
+          return;
+        }
+        box.innerHTML = items.map(t => `
+          <article class="thought-card">
+            <div class="card-top"><span>#${t.id} · ${escapeHtml(t.category)}</span><span>${escapeHtml(t.author || '')}</span></div>
+            <div class="card-quote-en">“${escapeHtml(t.en)}”</div>
+            <div class="card-quote-hi">“${escapeHtml(t.hi)}”</div>
+            <div class="card-footer">
+              <button class="mini-btn" data-open-fav="${t.id}">✨ Open</button>
+              <button class="mini-btn" data-rem-fav="${t.id}">🗑️ Remove</button>
+            </div>
+          </article>
+        `).join('');
+        box.querySelectorAll('[data-open-fav]').forEach(b => b.addEventListener('click', () => {
+          const idx = ALL_THOUGHTS.findIndex(x => x.id === Number(b.dataset.openFav));
+          if (idx >= 0) { state.currentIdx = idx; renderSpotlight(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        }));
+        box.querySelectorAll('[data-rem-fav]').forEach(b => b.addEventListener('click', () => toggleFav(Number(b.dataset.rem-fav.dataset.remFav))));
+      }
+
+      function renderNotesList() {
+        const entries = Object.entries(state.notes).filter(([, v]) => v && v.trim());
+        const box = $('savedNotesList');
+        if (!entries.length) {
+          box.innerHTML = `<p style="color:var(--text-muted);font-size:0.86rem;">No personal diary notes saved yet.</p>`;
+          return;
+        }
+        box.innerHTML = entries.map(([id, text]) => {
+          const th = ALL_THOUGHTS.find(x => x.id === Number(id));
+          return `
+            <div style="background:var(--surface-2);padding:12px 14px;border-radius:12px;">
+              <strong style="font-size:0.82rem;color:var(--primary);">Thought #${escapeHtml(id)}: ${escapeHtml(th ? th.title : '')}</strong>
+              <p style="font-size:0.9rem;margin-top:4px;">${escapeHtml(text)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function shareThoughtWhatsApp(t) {
+        const lines = [`🌟 *${t.title}* (${t.category})`, `"${t.en}"`, `"${t.hi}"`];
+        if (t.author) lines.push(`— ${t.author}`);
+        lines.push('— Science Centre Learning Hub · Guided by Vishwendra Sir');
+        window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n\n'))}`, '_blank', 'noopener,noreferrer');
+      }
+
+      // High-Resolution Canvas Poster Studio with proper Devanagari & line wrapping
+      function wrapLines(ctx, text, maxWidth) {
+        const words = String(text || '').split(/\s+/).filter(Boolean);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? `${cur} ${w}` : w;
+          if (ctx.measureText(test).width > maxWidth && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;          }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      function renderPoster() {
+        const canvas = $('posterCanvas');
+        if (!canvas) return;
+        const size = 1200;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const t = currentThought();
+        const theme = $('posterThemeSelect').value;
+        const layout = $('posterLangSelect').value;
+
+        const palettes = {
+          royal: ['#1e3a8a', '#5b21b6', '#9333ea'],
+          sunrise: ['#9a3412', '#be185d', '#f59e0b'],
+          emerald: ['#065f46', '#0369a1', '#10b981'],
+          midnight: ['#0f172a', '#1e1b4b', '#312e81']
+        };
+        const cols = palettes[theme] || palettes.royal;
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, cols[0]);
+        grad.addColorStop(0.55, cols[1]);
+        grad.addColorStop(1, cols[2]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.10)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(64, 64, size - 128, size - 128, 40);
+        ctx.fill();
+        ctx.stroke();
+
+        const padX = 115;
+        const maxW = size - padX * 2;
+        let y = 155;
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 28px "Segoe UI", "Noto Sans Devanagari", sans-serif';
+        ctx.fillText(`THOUGHT #${t.id} · ${t.category.toUpperCase()}`, padX, y);
+        y += 62;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 42px "Segoe UI", "Noto Sans Devanagari", sans-serif';
+        for (const line of wrapLines(ctx, t.title, maxW)) {
+          ctx.fillText(line, padX, y);
+          y += 54;
+        }
+        y += 18;
+
+        if (layout === 'both' || layout === 'en') {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 38px "Segoe UI", "Noto Sans Devanagari", sans-serif';
+          for (const line of wrapLines(ctx, `“${t.en}”`, maxW)) {
+            if (y > 860) break;
+            ctx.fillText(line, padX, y);
+            y += 52;
+          }
+          y += 24;
+        }
+
+        if (layout === 'both' || layout === 'hi') {
+          ctx.fillStyle = '#e0e7ff';
+          ctx.font = 'bold 38px "Noto Sans Devanagari", "Segoe UI", sans-serif';
+          for (const line of wrapLines(ctx, `“${t.hi}”`, maxW)) {
+            if (y > 900) break;
+            ctx.fillText(line, padX, y);
+            y += 54;
+          }
+          y += 16;
+        }
+
+        if (t.author) {
+          ctx.fillStyle = '#fde68a';
+          ctx.font = 'bold 30px "Segoe UI", "Noto Sans Devanagari", sans-serif';
+          ctx.fillText(`— ${t.author}`, padX, Math.min(y + 10, 965));
+        }
+
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.font = 'bold 26px "Segoe UI", "Noto Sans Devanagari", sans-serif';
+        ctx.fillText('SCIENCE CENTRE LEARNING HUB · Guided by Vishwendra Sir', padX, size - 108);
+      }
+
+      function applyVisualPrefs() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.documentElement.setAttribute('data-bg', state.bg);
+        document.body.setAttribute('data-display-lang', state.displayLang);
+        $('darkToggleBtn').textContent = state.theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+        $('bgThemeSelect').value = state.bg;
+        document.querySelectorAll('[data-lang-mode]').forEach(b => {
+          b.classList.toggle('active', b.dataset.langMode === state.displayLang);
+        });
+      }
+
+      async function savePrefs() {
+        await DB.set(KEYS.PREFS, { displayLang: state.displayLang, theme: state.theme, bg: state.bg });
+      }
+
+      function activateHubTab(tabName) {
+        document.querySelectorAll('.hub-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+        document.querySelectorAll('.hub-view').forEach(v => v.classList.toggle('active', v.id === 'tab-' + tabName));
+        document.querySelectorAll('.bnav-btn[data-btab]').forEach(b => b.classList.toggle('active', b.dataset.btab === tabName));
+        if (tabName === 'poster') renderPoster();
+      }
+
+      document.querySelectorAll('[data-lang-mode]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          state.displayLang = btn.dataset.langMode;
+          await savePrefs();
+          applyVisualPrefs();
+          renderPoster();
+        });
+      });
+
+      $('bgThemeSelect').addEventListener('change', async e => {
+        state.bg = e.target.value;
+        await savePrefs();
+        applyVisualPrefs();
+      });
+
+      $('darkToggleBtn').addEventListener('click', async () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        await savePrefs();
+        applyVisualPrefs();
+      });
+
+      document.querySelectorAll('.side-btn[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          $('sidebar').classList.remove('open');
+          $('backdrop').classList.remove('open');
+          activateHubTab('library');
+          renderLibrary();
+        });
+      });
+
+      $('openSidebarBtn').addEventListener('click', () => { $('sidebar').classList.add('open'); $('backdrop').classList.add('open'); });
+      $('backdrop').addEventListener('click', () => { $('sidebar').classList.remove('open'); $('backdrop').classList.remove('open'); });
+
+      $('spotFlipBtn').addEventListener('click', () => $('explanationPanel').classList.toggle('visible'));
+      $('spotPrevBtn').addEventListener('click', () => {
+        VoiceStudio.stop();
+        state.currentIdx = (state.currentIdx - 1 + ALL_THOUGHTS.length) % ALL_THOUGHTS.length;
+        renderSpotlight();
+      });
+      $('spotNextBtn').addEventListener('click', () => {
+        VoiceStudio.stop();
+        state.currentIdx = (state.currentIdx + 1) % ALL_THOUGHTS.length;
+        renderSpotlight();
+      });
+      $('spotFavBtn').addEventListener('click', () => toggleFav(currentThought().id));
+      $('spotCopyBtn').addEventListener('click', async () => {
+        const t = currentThought();
+        const txt = `${t.en}\n${t.hi}${t.author ? `\n— ${t.author}` : ''}`;
+        await navigator.clipboard?.writeText(txt).catch(() => {});
+        toast('Thought copied!');
+      });
+      $('spotWaBtn').addEventListener('click', () => shareThoughtWhatsApp(currentThought()));
+      $('spotPosterBtn').addEventListener('click', () => {
+        activateHubTab('poster');
+        $('posterCanvas').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      $('spotListenBtn').addEventListener('click', () => VoiceStudio.speakThought(currentThought()));
+      $('spotExplainAudioBtn').addEventListener('click', () => {
+        $('explanationPanel').classList.add('visible');
+        VoiceStudio.speakExplanation(currentThought());
+      });
+      $('vsPlayThought').addEventListener('click', () => VoiceStudio.speakThought(currentThought()));
+      $('vsPlayExplanation').addEventListener('click', () => {
+        $('explanationPanel').classList.add('visible');
+        VoiceStudio.speakExplanation(currentThought());
+      });
+      $('vsPauseBtn').addEventListener('click', () => VoiceStudio.pause());
+      $('vsResumeBtn').addEventListener('click', () => VoiceStudio.resume());
+      $('vsStopBtn').addEventListener('click', () => VoiceStudio.stop());
+
+      $('voiceLangSelect').addEventListener('change', () => { VoiceStudio.stop(); VoiceStudio.populateVoiceList(); });
+      $('voiceGenderSelect').addEventListener('change', () => VoiceStudio.populateVoiceList());
+      $('voiceRateRange').addEventListener('input', e => { $('rateVal').textContent = e.target.value + 'x'; });
+      $('voicePitchRange').addEventListener('input', e => { $('pitchVal').textContent = e.target.value; });
+
+      document.querySelectorAll('.hub-tab').forEach(btn => btn.addEventListener('click', () => activateHubTab(btn.dataset.tab)));
+      document.querySelectorAll('.bnav-btn[data-btab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activateHubTab(btn.dataset.btab);
+          $('smartHubSection').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+      $('bnavVoice').addEventListener('click', () => $('voiceStudioSection').scrollIntoView({ behavior: 'smooth' }));
+
+      $('thoughtSearchInput').addEventListener('input', e => { state.search = e.target.value; renderLibrary(); });
+      $('thoughtDropdown').innerHTML = ALL_THOUGHTS.map((t, idx) =>
+        `<option value="${idx}">#${t.id} — ${escapeHtml(t.title)} (${escapeHtml(t.category)})</option>`
+      ).join('');
+      $('thoughtDropdown').addEventListener('change', e => {
+        VoiceStudio.stop();
+        state.currentIdx = Number(e.target.value);
+        renderSpotlight();
+      });
+
+      $('calendarDateInput').valueAsDate = new Date();
+      $('openDateThoughtBtn').addEventListener('click', () => {
+        const val = $('calendarDateInput').value;
+        if (!val) return;
+        const d = new Date(val);
+        const idx = Math.abs(Math.floor(d.getTime() / 86400000)) % ALL_THOUGHTS.length;
+        VoiceStudio.stop();
+        state.currentIdx = idx;
+        renderSpotlight();
+        toast(`Opened Thought #${ALL_THOUGHTS[idx].id} for ${val}`);
+      });
+
+      $('renderPosterBtn').addEventListener('click', renderPoster);
+      $('posterThemeSelect').addEventListener('change', renderPoster);
+      $('posterLangSelect').addEventListener('change', renderPoster);
+      $('downloadPosterBtn').addEventListener('click', () => {
+        renderPoster();
+        const a = document.createElement('a');
+        a.download = `Thought_${currentThought().id}_ScienceCentre.png`;
+        a.href = $('posterCanvas').toDataURL('image/png');
+        a.click();
+        toast('PNG poster downloaded.');
+      });
+      $('sharePosterBtn').addEventListener('click', () => {
+        renderPoster();
+        if (navigator.canShare && $('posterCanvas').toBlob) {
+          $('posterCanvas').toBlob(async blob => {
+            if (!blob) return shareThoughtWhatsApp(currentThought());
+            const file = new File([blob], `thought-${currentThought().id}.png`, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: currentThought().title }).catch(() => {});
+              return;
+            }
+            shareThoughtWhatsApp(currentThought());
+          }, 'image/png');
+        } else {
+          shareThoughtWhatsApp(currentThought());
+        }
+      });
+
+      $('saveNoteBtn').addEventListener('click', async () => {
+        const id = currentThought().id;
+        state.notes[id] = $('reflectionInput').value.trim();
+        await DB.set(KEYS.NOTES, state.notes);
+        renderNotesList();
+        toast('Personal note saved.');
+      });
+
+      $('playSongBtn').addEventListener('click', () => {
+        const lyrics = "चलो बढ़ें, हम आगे बढ़ें, सपनों को सच करके दिखाएँ। मेहनत से हर मंजिल पाएँ, ज्ञान की रोशनी फैलाएँ। रुकना नहीं, झुकना नहीं, मुश्किलों से डरना नहीं। आज पढ़ेंगे, कल चमकेंगे, भारत का नाम करेंगे!";
+        VoiceStudio.speakSequence([{ text: lyrics, lang: 'hi-IN' }]);
+      });
+      $('stopSongBtn').addEventListener('click', () => VoiceStudio.stop());
+
+      (async () => {
+        await DB.open();
+        const prefs = await DB.get(KEYS.PREFS, {});
+        if (prefs.displayLang) state.displayLang = prefs.displayLang;
+        if (prefs.theme) state.theme = prefs.theme;
+        if (prefs.bg) state.bg = prefs.bg;
+        state.favs = await DB.get(KEYS.FAVS, []);
+        state.notes = await DB.get(KEYS.NOTES, {});
+        VoiceStudio.init();
+        applyVisualPrefs();
+        $('totalCountStat').textContent = String(ALL_THOUGHTS.length);
+        renderSpotlight();
+        renderLibrary();
+        renderFavourites();
+      })();
+    })();
+  </script>
+</body>
+</html>
