@@ -1,0 +1,25 @@
+{
+  "name": "Wonder World Learning Network — Science Centre Learning Hub",
+  "short_name": "Wonder World",
+  "description": "News Network and Motivational Thoughts Universe — Guided by Vishwendra Sir.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6ff",
+  "theme_color": "#2638a8",
+  "icons": [
+    {
+      "src": "./news-network/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./news-network/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
