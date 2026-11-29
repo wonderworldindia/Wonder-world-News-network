@@ -1,0 +1,25 @@
+{
+  "name": "Motivational Thoughts Universe — Science Centre Learning Hub",
+  "short_name": "Thoughts Hub",
+  "description": "Bilingual motivational thoughts, Voice Studio, Poster Generator, Calendar & Diary — Guided by Vishwendra Sir.",
+  "start_url": "../MOTIVATIONAL_THOUGHTS.html",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f5ff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "./icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
